@@ -96,6 +96,7 @@ textarea:focus{border-color:var(--blue)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .saved{font-size:15px;color:var(--mute)}
 
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font:700 18px/1.35 Montserrat,sans-serif;padding:12px 0;min-height:44px}details p{margin:0 0 14px}
 footer{background:var(--navy);color:#DCEBF4;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 [hidden]{display:none!important}
@@ -154,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <ol class="steps two" style="max-width:none">
    <li><div><b>Entra a tu cuenta ChatGPT Pro.</b> Es la que ZoeIT paga y autoriza para el trabajo. Verifica que abre en la computadora que usarás.</div></li>
    <li><div><b>Responde los dos cuestionarios</b> que te llegaron. Cierran el domingo 27. Uno es anónimo: dilo todo.</div></li>
-   <li><div><b>Prepara Teams:</b> cámara y micrófono probados, y una segunda ventana para ChatGPT.</div></li>
+   <li><div><b>Prueba lo técnico:</b> Teams con cámara y micrófono; en ChatGPT, que puedas crear un proyecto y adjuntar un archivo. Si algo falla, avisa antes del lunes.</div></li>
    <li><div><b>Piensa en una tarea de tu semana</b> que se repite y te quita tiempo. Puede volverse el proyecto de tu equipo.</div></li>
   </ol>
  </div></div>
@@ -171,6 +172,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    <article class="card"><h3>Tú decides</h3><p>La IA propone; una persona revisa y decide. Eso no cambia en ninguna sesión.</p></article>
   </div>
  </div></div>
+ <div class="band"><div class="wrap">
+  <p class="kicker">Preguntas frecuentes</p>
+  <h2>Antes de que preguntes</h2>
+  <div class="faq"><details><summary>¿Puedo usar información real de clientes?</summary><p>No en los ejercicios. Usamos solo datos ficticios. Para tu trabajo diario, aplica las tres preguntas y los acuerdos que escribe el equipo el lunes.</p></details><details><summary>¿Qué hago si el resultado de la IA es incorrecto?</summary><p>Es parte del aprendizaje: compártelo. Verifica con la fuente, corrige la instrucción y recuerda que la decisión final es de una persona.</p></details><details><summary>¿Qué pasa si no tengo acceso a una función de ChatGPT?</summary><p>Avisa en el chat de la sesión. Siempre hay una ruta alterna: por ejemplo, si no se puede compartir un proyecto, cada quien lo crea en su cuenta con las mismas instrucciones.</p></details><details><summary>¿Quién ve lo que escribo en un proyecto compartido?</summary><p>Todas las personas invitadas al proyecto ven sus chats, archivos e instrucciones. Escribe ahí solo lo que puede leer todo el equipo.</p></details><details><summary>¿Me van a evaluar?</summary><p>No a ti. Los cuestionarios de entrada y salida miden al grupo y se comparten solo en conjunto.</p></details></div>
+ </div></div>
 </section>
 
 <!-- CAPÍTULOS: se llenan desde datos -->
@@ -180,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="v-libreta" data-view="mi-libreta" hidden>
  <div class="chaphead band"><div class="wrap">
   <div><p class="kicker" style="color:#FFC889">Solo para ti</p><h1>Mi libreta</h1>
-  <p>Lo que escribas aquí se guarda únicamente en este navegador. Nadie más lo ve, ni la facilitadora ni la dirección. No escribas datos de clientes ni contraseñas.</p></div>
+  <p>Lo que escribas aquí se guarda únicamente en este navegador: no se envía a nadie, ni a la facilitadora ni a la dirección. Si usas una computadora o un perfil de navegador compartido, otras personas podrían leerlo. No escribas datos de clientes ni contraseñas.</p></div>
  </div></div>
  <div class="band"><div class="wrap two">
   <div class="card">
@@ -192,6 +198,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
   <div class="card">
    <h3>Mi siguiente uso</h3>
+   <label class="f" for="n-criterio">¿Qué criterio de mi oficio tuve que aportar para mejorar lo que hizo la IA?</label>
+   <textarea id="n-criterio"></textarea>
    <label class="f" for="n-uso">La próxima semana voy a usar la IA para…, y lo voy a revisar así:</label>
    <textarea id="n-uso"></textarea>
    <label class="f" for="n-dudas">Dudas para la siguiente sesión</label>
@@ -212,19 +220,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 {
 const S=[
  {id:'abrir-la-caja',pres:'presentaciones/S1.html',pub:true,n:'Sesión 1 de 3',t:'Abrir la caja',d:new Date('2026-12-28T12:00:00-06:00'),e:new Date('2026-12-28T14:30:00-06:00'),w:'Lunes 28 de diciembre',h:'12:00 a 14:30',
-  lead:'Entender cómo funciona la IA por dentro, por qué se equivoca con seguridad y qué información sí puedes darle.',
+  obj:['Explicar por qué la IA puede equivocarse con seguridad.','Decidir qué información puedes usar, con cuidado o nunca.','Distinguir qué apoya la IA y qué decide una persona.'],ev:'Los acuerdos de uso del equipo y la tarea elegida para tu equipo.',lead:'Entender cómo funciona la IA por dentro, por qué se equivoca con seguridad y qué información sí puedes darle.',
   te:['Por qué la IA predice y no sabe.','Qué información se puede usar, con cuidado o nunca.','Qué decisiones no se delegan.','Los acuerdos de uso que el equipo escribe ese día.'],
   ten:['Tu cuenta ChatGPT Pro abierta.','Teams con cámara y micrófono.','La tarea de tu semana que pensaste antes.'],
   proy:'Al cierre, la dirección elige una tarea por equipo entre las que salieron de los cuestionarios.',
   reto:['Usa ChatGPT en la tarea de tu equipo, con datos ficticios o públicos, y trae la instrucción que usaste y algo que tuviste que corregir.','Lo anterior, más una segunda versión de tu instrucción que funcionó mejor.','Lo anterior, más cómo verificaste que el resultado era correcto.']},
  {id:'tomar-los-controles',pres:'presentaciones/S2.html',pub:true,n:'Sesión 2 de 3',t:'Tomar los controles',d:new Date('2026-12-29T12:00:00-06:00'),e:new Date('2026-12-29T14:30:00-06:00'),w:'Martes 29 de diciembre',h:'12:00 a 14:30',
-  lead:'Pedirle a la IA lo que de verdad necesitas: instrucciones que funcionan a la primera, cómo mejorar una respuesta y cómo revisarla antes de usarla.',
-  te:['Instrucciones que dan mejores resultados.','Cómo mejorar una respuesta conversando.','Una lista para revisar antes de usar un resultado.','Una instrucción reutilizable por equipo.'],
+  obj:['Escribir una instrucción con sus cinco ingredientes.','Mejorar una respuesta iterando.','Revisar un resultado con una lista antes de usarlo.'],ev:'Tu instrucción mejorada y revisada, guardada en la biblioteca del equipo.',lead:'Pedirle a la IA lo que de verdad necesitas: instrucciones con resultados más pertinentes, cómo mejorar una respuesta y cómo revisarla antes de usarla.',
+  te:['Instrucciones con resultados más pertinentes.','Cómo mejorar una respuesta conversando.','Una lista para revisar antes de usar un resultado.','Una instrucción reutilizable por equipo.'],
   ten:['Lo que trajiste del reto del lunes.','La tarea que eligió tu equipo.','Lo que escribiste de tu oficio en tu libreta.'],
   proy:'Practican con la tarea de su equipo. Al cierre se confirma o se ajusta con la dirección.',
   reto:['Usa la instrucción de tu equipo en una situación nueva.','Trae un caso difícil o raro de esa tarea.','Trae un caso en el que la IA no debería responder, por ejemplo porque pide datos sensibles.']},
  {id:'construir-la-propia',pres:'presentaciones/S3.html',pub:true,n:'Sesión 3 de 3',t:'Construir la propia',d:new Date('2026-12-30T12:00:00-06:00'),e:new Date('2026-12-30T15:00:00-06:00'),w:'Miércoles 30 de diciembre',h:'12:00 a 15:00',
-  lead:'Convertir la instrucción de su equipo en un asistente: un proyecto compartido de ChatGPT, probado antes de confiar en él.',
+  obj:['Configurar un prototipo de asistente con la plantilla de siete partes.','Probarlo con un caso esperado, uno límite y uno prohibido.','Definir qué revisa una persona antes de usarlo.'],ev:'El prototipo, la ficha de pruebas y quién lo revisa.',lead:'Convertir la instrucción de su equipo en un asistente: un proyecto compartido de ChatGPT, probado antes de confiar en él.',
   te:['Un prototipo de asistente por equipo, con sus pruebas.','Cómo compartirlo solo con quien lo necesita.','Lo que sigue decidiendo una persona.','Tu siguiente uso, por escrito.'],
   ten:['Los casos difíciles y prohibidos del reto del martes.','La instrucción de tu equipo de la biblioteca.','Tres horas: esta sesión es más larga.'],
   proy:'Cada equipo construye el asistente de su tarea y lo presenta en una feria corta.',
@@ -240,6 +248,7 @@ function chapter(i){
   <div><p class="kicker" style="color:#FFC889">${esc(s.n)}</p><h1>${esc(s.t)}</h1><p>${esc(s.lead)}</p></div>
   <div class="when">${esc(s.w)}<small>${esc(s.h)} · Teams</small></div></div></div>
  <div class="band"><div class="wrap two">
+  <article class="card"><h3>Al terminar podrás</h3><ul class="dots">${li(s.obj)}</ul><p class="note" style="margin-top:10px"><b>Evidencia que conservas:</b> ${esc(s.ev)}</p></article>
   <article class="card"><h3>Te llevas</h3><ul class="dots">${li(s.te)}</ul></article>
   <article class="card soft"><h3>Ten a la mano</h3><ul class="dots">${li(s.ten)}</ul></article>
   <article class="card"><h3>Presentación de la sesión</h3>${s.pub?`<p>Repasa las pantallas a tu ritmo. Usa las flechas del teclado para avanzar.</p><a class="btn" href="${s.pres}" target="_blank" rel="noopener">Abrir la presentación</a>`:'<p>Se publica aquí al terminar la sesión, para que la repases a tu ritmo.</p>'}</article>
@@ -275,7 +284,7 @@ if(up){const live=up.d<=now;nb.textContent=live?'Ahora mismo':'Próxima sesión'
 else{nb.textContent='Curso terminado';nt.textContent='Gracias por estas tres sesiones';ns.textContent='Tu libreta sigue aquí para tu siguiente uso.'}
 
 /* libreta */
-const F=['n-oficio','n-tarea','n-uso','n-dudas'],sv=document.getElementById('saved');let tm;
+const F=['n-oficio','n-tarea','n-criterio','n-uso','n-dudas'],sv=document.getElementById('saved');let tm;
 F.forEach(id=>{const el=document.getElementById(id);const v=ls.get('zoeit-site-'+id);if(v!==null)el.value=v;
  el.addEventListener('input',()=>{const ok=ls.set('zoeit-site-'+id,el.value);clearTimeout(tm);tm=setTimeout(()=>{sv.textContent=ok?'Guardado en este navegador':'Este navegador no permite guardar: copia tu libreta antes de cerrar.'},400)})});
 document.getElementById('copy').addEventListener('click',async()=>{

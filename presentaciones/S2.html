@@ -222,7 +222,7 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Para qué estamos aquí" data-theme="light">
  <div><p class="kicker">Para qué estamos aquí · día 2: tomar los controles</p><h2>Pedirle a la IA <span class="cy">lo que de verdad necesitas</span></h2>
  <div class="cards3">
-  <article class="panel"><h3>Hoy te llevas</h3><p>Instrucciones que dan mejores resultados a la primera · Cómo mejorar una respuesta conversando · Cómo revisar antes de usar · <b>Una instrucción reutilizable por equipo</b></p></article>
+  <article class="panel"><h3>Hoy te llevas</h3><p>Instrucciones que dan resultados más pertinentes · Cómo mejorarlos iterando · Cómo revisar antes de usar · <b>Una instrucción reutilizable por equipo</b></p></article>
   <article class="panel"><h3>Cómo lo haremos</h3><p><b>Primero lo hacen, después lo nombramos.</b> Parejas, equipos con <b>la tarea que eligieron ayer</b>, explicaciones cortas, cero exámenes.</p></article>
   <article class="panel"><h3>Cómo nos cuidamos</h3><p>Se vale decir "no sé". <b>Solo datos ficticios.</b> En parejas y equipos, <b>quien menos ha usado IA lleva el teclado</b>; el resto guía.</p></article>
  </div>
@@ -266,8 +266,8 @@ body.light .foot{color:#776F64}
  <div class="row parts">
   <button data-part="obj" data-why="Qué quieres y para qué: sin objetivo claro, la IA rellena con lo genérico.">Objetivo</button>
   <button data-part="ctx" data-why="Quién eres, quién lo va a leer y en qué situación. Es lo que ustedes saben por su oficio y la IA no: sin eso, sale genérico.">Contexto</button>
-  <button data-part="src" data-why="De dónde sale la información. Limita a tus fuentes para reducir lo inventado.">Fuentes</button>
-  <button data-part="fmt" data-why="Cómo sabrás que está bien: extensión, tono, estructura, lo que no debe faltar.">Criterios de calidad</button>
+  <button data-part="src" data-why="De dónde sale la información, por ejemplo el temario. Limitarla a tus fuentes reduce lo inventado.">Fuentes</button>
+  <button data-part="fmt" data-why="Cómo sabrás que está bien: extensión, tono, estructura. Ojo: la fuente es el temario; el criterio es «no agregues temas que no estén en él».">Criterios de calidad</button>
   <button data-part="ver" data-why="Pide que pregunte lo que falta y que marque lo que supuso. Así verificas más fácil.">Verificación</button></div>
  <p class="lede" id="anat-why">Haz clic en un ingrediente.</p></div>
  <div class="panel" id="anat"><p class="anat">
@@ -297,7 +297,8 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Conversar, no disparar" data-theme="light">
  <div class="two"><div><p class="kicker">Iterar</p><h2>La primera respuesta es <span class="am">un borrador</span></h2>
  <p class="pq"><b>Para qué:</b> mejorar un resultado sin empezar de cero.</p>
- <p class="lede">Una buena instrucción no se escribe: <b>se conversa</b>. Y si la conversación se desvió, empieza otra con la versión mejorada.</p></div>
+ <p class="lede">Una buena instrucción no se escribe: <b>se conversa</b>. Y si la conversación se desvió, empieza otra con la versión mejorada.</p>
+ <p class="muted">En vivo, tres rondas: genérico → para su público → revisado contra el temario.</p></div>
  <div class="panel"><ol class="steps big">
   <li><b>Pide que te pregunte.</b> "¿Qué necesitas saber para hacerlo mejor?"</li>
   <li><b>Pide opciones.</b> "Dame tres versiones con enfoques distintos."</li>
@@ -332,13 +333,14 @@ body.light .foot{color:#776F64}
   <label class="ck"><input type="checkbox"> ¿Agregó algo que no estaba en mis fuentes?</label>
   <label class="ck"><input type="checkbox"> ¿Tiene información que no debería salir de la empresa?</label>
   <label class="ck"><input type="checkbox"> ¿El tono y el formato sirven para quien lo va a leer?</label>
-  <label class="ck"><input type="checkbox"> ¿Estoy dispuesta o dispuesto a firmarlo como mío?</label>
+  <label class="ck"><input type="checkbox"> ¿Puedo hacerme responsable de este resultado después de verificarlo?</label>
   <div class="row"><b id="check-score"></b><button id="check-reset">Reiniciar</button></div></div></div>
 </section>
 
 <section class="scene" data-title="Biblioteca viva" data-theme="light">
  <div><p class="kicker">Biblioteca viva · 20 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
  <p class="pq"><b>Para qué:</b> no reinventar la instrucción cada vez.</p>
+ <p class="muted">Antes de guardarla: ¿resuelve una tarea concreta? ¿Define el formato? ¿Tiene restricciones? ¿Dice qué hacer si falta información? ¿Pide revisión humana?</p>
  <div class="etable" id="lib"></div>
  <div class="row"><button class="prim" id="dl-lib">Descargar biblioteca</button><span class="muted">Se guarda sola en este navegador</span></div></div>
 </section>
