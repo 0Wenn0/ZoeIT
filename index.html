@@ -211,19 +211,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 {
 const S=[
- {id:'abrir-la-caja',n:'Sesión 1 de 3',t:'Abrir la caja',d:new Date('2026-12-28T12:00:00-06:00'),e:new Date('2026-12-28T14:30:00-06:00'),w:'Lunes 28 de diciembre',h:'12:00 a 14:30',
+ {id:'abrir-la-caja',pres:'presentaciones/S1.html',pub:false,n:'Sesión 1 de 3',t:'Abrir la caja',d:new Date('2026-12-28T12:00:00-06:00'),e:new Date('2026-12-28T14:30:00-06:00'),w:'Lunes 28 de diciembre',h:'12:00 a 14:30',
   lead:'Entender cómo funciona la IA por dentro, por qué se equivoca con seguridad y qué información sí puedes darle.',
   te:['Por qué la IA predice y no sabe.','Qué información se puede usar, con cuidado o nunca.','Qué decisiones no se delegan.','Los acuerdos de uso que el equipo escribe ese día.'],
   ten:['Tu cuenta ChatGPT Pro abierta.','Teams con cámara y micrófono.','La tarea de tu semana que pensaste antes.'],
   proy:'Al cierre, la dirección elige una tarea por equipo entre las que salieron de los cuestionarios.',
   reto:['Usa ChatGPT en la tarea de tu equipo, con datos ficticios o públicos, y trae la instrucción que usaste y algo que tuviste que corregir.','Lo anterior, más una segunda versión de tu instrucción que funcionó mejor.','Lo anterior, más cómo verificaste que el resultado era correcto.']},
- {id:'tomar-los-controles',n:'Sesión 2 de 3',t:'Tomar los controles',d:new Date('2026-12-29T12:00:00-06:00'),e:new Date('2026-12-29T14:30:00-06:00'),w:'Martes 29 de diciembre',h:'12:00 a 14:30',
+ {id:'tomar-los-controles',pres:'presentaciones/S2.html',pub:false,n:'Sesión 2 de 3',t:'Tomar los controles',d:new Date('2026-12-29T12:00:00-06:00'),e:new Date('2026-12-29T14:30:00-06:00'),w:'Martes 29 de diciembre',h:'12:00 a 14:30',
   lead:'Pedirle a la IA lo que de verdad necesitas: instrucciones que funcionan a la primera, cómo mejorar una respuesta y cómo revisarla antes de usarla.',
   te:['Instrucciones que dan mejores resultados.','Cómo mejorar una respuesta conversando.','Una lista para revisar antes de usar un resultado.','Una instrucción reutilizable por equipo.'],
   ten:['Lo que trajiste del reto del lunes.','La tarea que eligió tu equipo.','Lo que escribiste de tu oficio en tu libreta.'],
   proy:'Practican con la tarea de su equipo. Al cierre se confirma o se ajusta con la dirección.',
   reto:['Usa la instrucción de tu equipo en una situación nueva.','Trae un caso difícil o raro de esa tarea.','Trae un caso en el que la IA no debería responder, por ejemplo porque pide datos sensibles.']},
- {id:'construir-la-propia',n:'Sesión 3 de 3',t:'Construir la propia',d:new Date('2026-12-30T12:00:00-06:00'),e:new Date('2026-12-30T15:00:00-06:00'),w:'Miércoles 30 de diciembre',h:'12:00 a 15:00',
+ {id:'construir-la-propia',pres:'presentaciones/S3.html',pub:false,n:'Sesión 3 de 3',t:'Construir la propia',d:new Date('2026-12-30T12:00:00-06:00'),e:new Date('2026-12-30T15:00:00-06:00'),w:'Miércoles 30 de diciembre',h:'12:00 a 15:00',
   lead:'Convertir la instrucción de su equipo en un asistente: un proyecto compartido de ChatGPT, probado antes de confiar en él.',
   te:['Un prototipo de asistente por equipo, con sus pruebas.','Cómo compartirlo solo con quien lo necesita.','Lo que sigue decidiendo una persona.','Tu siguiente uso, por escrito.'],
   ten:['Los casos difíciles y prohibidos del reto del martes.','La instrucción de tu equipo de la biblioteca.','Tres horas: esta sesión es más larga.'],
@@ -242,6 +242,7 @@ function chapter(i){
  <div class="band"><div class="wrap two">
   <article class="card"><h3>Te llevas</h3><ul class="dots">${li(s.te)}</ul></article>
   <article class="card soft"><h3>Ten a la mano</h3><ul class="dots">${li(s.ten)}</ul></article>
+  <article class="card"><h3>Presentación de la sesión</h3>${s.pub?`<p>Repasa las pantallas a tu ritmo. Usa las flechas del teclado para avanzar.</p><a class="btn" href="${s.pres}" target="_blank" rel="noopener">Abrir la presentación</a>`:'<p>Se publica aquí al terminar la sesión, para que la repases a tu ritmo.</p>'}</article>
  </div></div>
  <div class="band warm"><div class="wrap two">
   <div><p class="kicker">El proyecto del curso</p><h2>Una tarea, toda la semana</h2><p>${esc(s.proy)}</p>
