@@ -190,7 +190,8 @@ body.light .foot{color:#776F64}
 .agree div[contenteditable]{min-height:64px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:clamp(15px,1.15vw,20px);line-height:1.4}
 .agree div[contenteditable]:empty::before{content:attr(data-ph);color:var(--mute);opacity:.7}
 .center{text-align:center}
-</style><style>.pq{font-family:var(--m);font-size:clamp(12px,.9vw,15px);letter-spacing:.02em;color:var(--mute);margin:.5em 0 .2em}.pq b{color:var(--am)}</style><style>.thread{font-family:var(--h);font-size:clamp(17px,1.4vw,24px);margin:2.2vh 0 0;color:var(--ink)}.thread b{color:var(--cy)}</style></head><body>
+</style><style>.pq{font-family:var(--m);font-size:clamp(12px,.9vw,15px);letter-spacing:.02em;color:var(--mute);margin:.5em 0 .2em}.pq b{color:var(--am)}</style><style>.thread{font-family:var(--h);font-size:clamp(17px,1.4vw,24px);margin:2.2vh 0 0;color:var(--ink)}.thread b{color:var(--cy)}.rv{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.rv.on{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+</style></head><body>
 <canvas id="net" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
 <p class="foot">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios</p>
 <main>
@@ -211,12 +212,12 @@ body.light .foot{color:#776F64}
  <div><p class="kicker">Antes de empezar · 2 minutos</p><h2>¿Qué habilidad de tu trabajo<br><span class="cy">valdrá más en 2030?</span></h2>
  <p class="chat">Escríbela en el chat de Teams</p>
  <div class="cards3">
-  <article class="panel"><span class="tag">Las que más crecen</span><p>IA y big data · Redes y ciberseguridad · Alfabetización tecnológica · Pensamiento creativo · Resiliencia, flexibilidad y agilidad</p></article>
-  <article class="panel"><span class="tag">Las más valoradas hoy</span><p><b>Pensamiento analítico</b> (7 de cada 10 empresas) · Curiosidad y aprendizaje continuo · Liderazgo e influencia social · Motivación y autoconciencia · Empatía y escucha activa</p></article>
-  <article class="panel"><span class="tag">Una historia para hoy</span><p><b>Academia Brújula</b>, una empresa ficticia, publica «95% de satisfacción». Un cliente pregunta de dónde salió el dato. Nadie lo sabe: <b>lo escribió la IA</b>.</p></article>
+  <article class="panel rv" data-rv="1"><span class="tag">Las que más crecen</span><p>IA y big data · Redes y ciberseguridad · Alfabetización tecnológica · Pensamiento creativo · Resiliencia, flexibilidad y agilidad</p></article>
+  <article class="panel rv" data-rv="1"><span class="tag">Las más valoradas hoy</span><p><b>Pensamiento analítico</b> (7 de cada 10 empresas) · Curiosidad y aprendizaje continuo · Liderazgo e influencia social · Motivación y autoconciencia · Empatía y escucha activa</p></article>
+  <article class="panel rv" data-rv="2"><span class="tag">Una historia para hoy</span><p><b>Academia Brújula</b>, una empresa ficticia, publica «95% de satisfacción». Un cliente pregunta de dónde salió el dato. Nadie lo sabe: <b>lo escribió la IA</b>.</p></article>
  </div>
- <p class="thread">Hacia 2030 cambiará el 39% de las habilidades clave. <b>Lo técnico crece junto con el criterio.</b></p>
- <p class="muted small">Fuente: Foro Económico Mundial, <i>Future of Jobs Report 2025</i>. Expectativas de empleadores a nivel global.</p></div>
+ <p class="thread rv" data-rv="1">Hacia 2030 cambiará el 39% de las habilidades clave. <b>Lo técnico crece junto con el criterio.</b></p>
+ <p class="muted small rv" data-rv="1">Fuente: Foro Económico Mundial, <i>Future of Jobs Report 2025</i>. Expectativas de empleadores a nivel global.</p></div>
 </section>
 <section class="scene" data-title="Para qué estamos aquí" data-theme="light">
  <div><p class="kicker">Para qué estamos aquí · día 1: abrir la caja</p><h2>Usar la IA con <span class="cy">criterio propio</span>, no a ciegas</h2>
@@ -8096,4 +8097,9 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script></body></html>
+</script><script>(()=>{const cur=()=>document.querySelector('.scene.is-on');
+const step=()=>{const s=cur();if(!s)return false;const left=[...s.querySelectorAll('.rv:not(.on)')];if(!left.length)return false;const n=Math.min(...left.map(e=>+e.dataset.rv||1));left.filter(e=>(+e.dataset.rv||1)===n).forEach(e=>e.classList.add('on'));return true};
+window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable&&step()){e.preventDefault();e.stopImmediatePropagation()}},true);
+const nx=document.querySelector('#next');if(nx)nx.addEventListener('click',e=>{if(step()){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();</script>
+</body></html>
