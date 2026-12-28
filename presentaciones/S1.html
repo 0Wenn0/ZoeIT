@@ -191,6 +191,19 @@ body.light .foot{color:#776F64}
 .agree div[contenteditable]:empty::before{content:attr(data-ph);color:var(--mute);opacity:.7}
 .center{text-align:center}
 </style><style>.pq{font-family:var(--m);font-size:clamp(12px,.9vw,15px);letter-spacing:.02em;color:var(--mute);margin:.5em 0 .2em}.pq b{color:var(--am)}</style><style>.thread{font-family:var(--h);font-size:clamp(17px,1.4vw,24px);margin:2.2vh 0 0;color:var(--ink)}.thread b{color:var(--cy)}.rv{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.rv.on{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+.vx .vxs{width:100%;height:auto;max-height:30vh;display:block;margin-top:1vh;font-family:var(--m);font-size:11px}
+.vx .vxs text{fill:var(--ink)}.vx .vx-code{fill:var(--mute)!important;font-size:10px}.vx .vx-ax{stroke:var(--line);stroke-width:1}
+.vx .vp{opacity:0}.vx .rv.on .vp{animation:vpop .5s ease-out forwards}
+@keyframes vpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vx .c1 circle{fill:var(--cy)}.vx .c2 circle{fill:var(--am)}.vx .c3 circle{fill:var(--co)}.vx .c4 circle{fill:#8FA8FF}
+.vx .att-w{fill:var(--ink)}.vx .att-key{fill:var(--am);font-weight:700}
+.vx .att-l{fill:none;stroke:var(--cy);stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vx .tf-l{fill:rgba(79,227,194,.12);stroke:var(--cy)}.vx .tf-v{fill:rgba(143,168,255,.15);stroke:#8FA8FF}.vx .tf-tok rect{fill:rgba(255,182,72,.15);stroke:var(--am)}
+.vx .tf-dots{fill:var(--mute)!important}.vx .tf-out .b1{fill:var(--cy)}.vx .tf-out .b2{fill:var(--mute)}
+.vx .tf-pulse{fill:var(--am);opacity:0}.vx .rv.on .tf-pulse{animation:climb 2.4s ease-in-out infinite}
+@keyframes climb{0%{opacity:0;transform:translateY(0)}10%{opacity:1}85%{opacity:1;transform:translateY(-150px)}100%{opacity:0;transform:translateY(-150px)}}
+@media (prefers-reduced-motion:reduce){.vx .vp,.vx .att-l{animation:none!important;opacity:1;stroke-dashoffset:0}.vx .tf-pulse{display:none}}
 </style></head><body>
 <canvas id="net" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
 <p class="foot">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios</p>
@@ -329,6 +342,41 @@ body.light .foot{color:#776F64}
  <p class="muted small" style="margin-top:.8vh"><b class="am">Ejemplo de sesgo:</b> si le pides ordenar a personas candidatas, puede favorecer nombres, escuelas o formas de escribir que abundaban en sus datos. Por eso no decide a quién contratar.</p></div>
 </section>
 
+<section class="scene" data-theme="dark" data-title="Vectores y atención" data-activity=".06">
+ <div><p class="kicker">Por dentro · 2 minutos</p><h2>Cómo convierte palabras en <span class="cy">significado</span></h2>
+ <p class="pq"><b>Para qué:</b> entender que no busca en una base de datos: calcula relaciones entre palabras.</p>
+ <div class="cards3 vx">
+  <article class="panel rv" data-rv="1"><span class="tag">1 · Vectores (embeddings)</span><p>Cada token se vuelve una <b>lista de números</b>. Lo que se usa en contextos parecidos queda <b>cerca</b>.</p>
+   <svg viewBox="0 0 300 200" class="vxs" role="img" aria-label="Mapa ilustrativo de palabras: las de significado parecido quedan cerca">
+    <text x="8" y="16" class="vx-code">curso → [0.21, −0.84, 0.47, 0.09, …]</text>
+    <line x1="10" y1="185" x2="292" y2="185" class="vx-ax"/><line x1="10" y1="28" x2="10" y2="185" class="vx-ax"/>
+    <g class="vp c1" style="animation-delay:.1s"><circle cx="58" cy="62" r="5"/><text x="66" y="66">curso</text></g>
+    <g class="vp c1" style="animation-delay:.25s"><circle cx="112" cy="40" r="5"/><text x="120" y="44">taller</text></g>
+    <g class="vp c1" style="animation-delay:.4s"><circle cx="64" cy="88" r="5"/><text x="72" y="92">capacitación</text></g>
+    <g class="vp c2" style="animation-delay:.6s"><circle cx="200" cy="58" r="5"/><text x="208" y="62">cliente</text></g>
+    <g class="vp c2" style="animation-delay:.75s"><circle cx="214" cy="84" r="5"/><text x="222" y="88">empresa</text></g>
+    <g class="vp c3" style="animation-delay:.95s"><circle cx="58" cy="150" r="5"/><text x="66" y="154">lejano</text></g>
+    <g class="vp c3" style="animation-delay:1.1s"><circle cx="84" cy="168" r="5"/><text x="92" y="172">lejos</text></g>
+    <g class="vp c4" style="animation-delay:1.3s"><circle cx="196" cy="146" r="5"/><text x="204" y="150">pago</text></g>
+    <g class="vp c4" style="animation-delay:1.45s"><circle cx="218" cy="168" r="5"/><text x="226" y="172">factura</text></g>
+   </svg></article>
+  <article class="panel rv" data-rv="2"><span class="tag">2 · Autoatención</span><p>Cada palabra <b>mira a las demás</b> para decidir qué significa en esta frase.</p>
+   <svg viewBox="0 0 300 150" class="vxs" id="att-svg" role="img" aria-label="Líneas de atención desde la palabra banco hacia las demás palabras"></svg>
+   <p class="muted small" id="att-cap"></p>
+   <div class="row"><button class="prim" data-att="0">Frase 1</button><button data-att="1">Frase 2</button></div></article>
+  <article class="panel rv" data-rv="3"><span class="tag">3 · Transformer</span><p>Repite atención y cálculo en <b>muchas capas</b>. Al final: probabilidades del <b>siguiente token</b>.</p>
+   <svg viewBox="0 0 300 200" class="vxs" role="img" aria-label="Capas de un transformer apiladas que terminan en probabilidades del siguiente token">
+    <g class="tf-out"><rect x="40" y="6" width="150" height="10" rx="3" class="b1"/><text x="196" y="15">lejano 62%</text><rect x="40" y="20" width="40" height="10" rx="3" class="b2"/><text x="86" y="29">lejos 14%</text></g>
+    <rect x="30" y="42" width="240" height="26" rx="6" class="tf-l"/><text x="150" y="59" text-anchor="middle">Capa N · atención + cálculo</text>
+    <text x="150" y="86" text-anchor="middle" class="tf-dots">⋮ decenas de capas ⋮</text>
+    <rect x="30" y="96" width="240" height="26" rx="6" class="tf-l"/><text x="150" y="113" text-anchor="middle">Capa 1 · atención + cálculo</text>
+    <rect x="30" y="134" width="240" height="22" rx="6" class="tf-v"/><text x="150" y="149" text-anchor="middle">vectores</text>
+    <g class="tf-tok"><rect x="30" y="168" width="70" height="22" rx="11"/><text x="65" y="183" text-anchor="middle">muy,</text><rect x="115" y="168" width="70" height="22" rx="11"/><text x="150" y="183" text-anchor="middle">muy</text><rect x="200" y="168" width="70" height="22" rx="11"/><text x="235" y="183" text-anchor="middle">…</text></g>
+    <circle cx="150" cy="168" r="5" class="tf-pulse"/>
+   </svg></article>
+ </div>
+ <p class="muted small">Ilustrativo: los vectores reales tienen miles de números y los modelos grandes, decenas de capas.</p></div>
+</section>
 <section class="scene" data-theme="dark" data-title="Probable o verdadero" data-activity=".05">
  <div class="two"><div><p class="kicker">4 · La alucinación</p><h2>Optimiza lo <span class="cy">probable</span>,<br>no lo <span class="am">verdadero</span></h2>
  <p class="pq"><b>Para qué:</b> saber cuándo verificar aunque la respuesta suene segura.</p>
@@ -8102,5 +8150,15 @@ three/build/three.module.js:
 const step=()=>{const s=cur();if(!s)return false;const left=[...s.querySelectorAll('.rv:not(.on)')];if(!left.length)return false;const n=Math.min(...left.map(e=>+e.dataset.rv||1));left.filter(e=>(+e.dataset.rv||1)===n).forEach(e=>e.classList.add('on'));return true};
 window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable&&step()){e.preventDefault();e.stopImmediatePropagation()}},true);
 const nx=document.querySelector('#next');if(nx)nx.addEventListener('click',e=>{if(step()){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();</script>
+<script>(()=>{const S=[{w:["Me","senté","en","el","banco","del","parque"],k:4,a:[.05,.3,.08,.05,0,.07,.45],c:"Aquí «banco» mira sobre todo a «parque» y «senté»: es un asiento."},{w:["Fui","al","banco","a","depositar","el","pago"],k:2,a:[.1,.05,0,.04,.42,.06,.33],c:"Aquí «banco» mira a «depositar» y «pago»: es una institución."}];
+const svg=document.getElementById('att-svg'),cap=document.getElementById('att-cap');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+function draw(i){const s=S[i];svg.replaceChildren();const n=s.w.length,L=s.w.map(w=>w.length*6.6+10),T=L.reduce((p,q)=>p+q,0),sc=290/T,C=[];let acc=5;L.forEach(l=>{C.push(acc+l*sc/2);acc+=l*sc});const x=j=>C[j],y=128;
+s.w.forEach((w,j)=>{if(j===s.k)return;const a=s.a[j];const p=document.createElementNS(NS,'path');const x1=x(s.k),x2=x(j),hh=20+Math.abs(x2-x1)*.45;p.setAttribute('d',`M${x1} ${y-14} Q${(x1+x2)/2} ${y-14-hh} ${x2} ${y-14}`);p.setAttribute('class','att-l');p.setAttribute('stroke-width',(1+a*22).toFixed(1));p.setAttribute('opacity',(.25+a*1.6).toFixed(2));p.style.animationDelay=(j*.08)+'s';svg.append(p)});
+s.w.forEach((w,j)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',x(j));t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('class',j===s.k?'att-key':'att-w');t.textContent=w;svg.append(t)});
+cap.textContent=s.c;document.querySelectorAll('[data-att]').forEach(b=>b.classList.toggle('prim',+b.dataset.att===i))}
+document.querySelectorAll('[data-att]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();draw(+b.dataset.att)}));
+draw(0);
+const card=svg.closest('.rv');if(card)new MutationObserver(()=>{if(card.classList.contains('on'))draw(0)}).observe(card,{attributes:true,attributeFilter:['class']});
 })();</script>
 </body></html>
