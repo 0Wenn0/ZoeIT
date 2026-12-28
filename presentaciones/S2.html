@@ -208,7 +208,8 @@ body.light .foot{color:#776F64}
 .erow .lab{font-family:var(--h);font-weight:700;padding:10px 4px;font-size:clamp(14px,1.05vw,18px)}
 .erow div[contenteditable]{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:48px;font-size:clamp(13px,1vw,17px);line-height:1.4}
 .erow div[contenteditable]:empty::before{content:attr(data-ph);color:var(--mute);opacity:.7}
-</style><style>.pq{font-family:var(--m);font-size:clamp(12px,.9vw,15px);letter-spacing:.02em;color:var(--mute);margin:.5em 0 .2em}.pq b{color:var(--am)}</style><style>.thread{font-family:var(--h);font-size:clamp(17px,1.4vw,24px);margin:2.2vh 0 0;color:var(--ink)}.thread b{color:var(--cy)}</style></head><body>
+</style><style>.pq{font-family:var(--m);font-size:clamp(12px,.9vw,15px);letter-spacing:.02em;color:var(--mute);margin:.5em 0 .2em}.pq b{color:var(--am)}</style><style>.thread{font-family:var(--h);font-size:clamp(17px,1.4vw,24px);margin:2.2vh 0 0;color:var(--ink)}.thread b{color:var(--cy)}.rv{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}.rv.on{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+</style></head><body>
 <canvas id="net" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
 <p class="foot">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios</p>
 <main>
@@ -218,48 +219,39 @@ body.light .foot{color:#776F64}
  <h1>Comunicar para obtener<br><span class="cy">mejores resultados</span></h1>
  <p class="lede">Martes 29 de diciembre · 12:00 a 14:30</p></div>
 </section>
-
 <section class="scene" data-title="Para qué estamos aquí" data-theme="light">
  <div><p class="kicker">Para qué estamos aquí · día 2: tomar los controles</p><h2>Pedirle a la IA <span class="cy">lo que de verdad necesitas</span></h2>
  <div class="cards3">
-  <article class="panel"><h3>Hoy te llevas</h3><p>Instrucciones que dan resultados más pertinentes · Cómo mejorarlos iterando · Cómo revisar antes de usar · <b>Una instrucción reutilizable por equipo</b></p></article>
-  <article class="panel"><h3>Cómo lo haremos</h3><p><b>Primero lo hacen, después lo nombramos.</b> Parejas, equipos con <b>la tarea que eligieron ayer</b>, explicaciones cortas, cero exámenes.</p></article>
+  <article class="panel"><h3>Hoy te llevas</h3><p><b>Un resultado útil de tu tarea en los primeros 20 minutos</b> · Cómo mejorarlo conversando · Qué modelo usar · Cómo revisar antes de usar · <b>Una instrucción reutilizable por equipo</b></p></article>
+  <article class="panel"><h3>Cómo lo haremos</h3><p><b>Hoy casi todo es práctica.</b> Primero lo hacen con su tarea, después lo nombramos. Explicaciones cortas, cero exámenes.</p></article>
   <article class="panel"><h3>Cómo nos cuidamos</h3><p>Se vale decir "no sé". <b>Solo datos ficticios.</b> En parejas y equipos, <b>quien menos ha usado IA lleva el teclado</b>; el resto guía.</p></article>
  </div>
  <div class="route"><span>1 · Abrir la caja</span><span class="on">2 · Tomar los controles <b>hoy</b></span><span>3 · Construir la propia</span></div>
  <p class="thread">La IA aporta velocidad; <b>ustedes aportan la experiencia y el criterio</b>.</p></div>
 </section>
-
-<section class="scene" data-title="Recuperación" data-theme="light">
- <div><p class="kicker">Recuperación · 5 minutos</p><h2>Sin mirar tus notas: <span class="cy">¿qué recuerdas de ayer?</span></h2>
- <p class="pq"><b>Para qué:</b> recordar sin mirar fija lo aprendido mejor que releerlo.</p>
- <p class="muted">Responde en el chat y luego volteamos la tarjeta.</p>
- <div class="flips">
-  <button class="flip"><span class="q">¿Por qué la IA puede inventar una cifra con total seguridad?</span><span class="a">Porque predice la continuación más probable, no la verdadera.</span></button>
-  <button class="flip"><span class="q">Antes de pegar algo, ¿cuáles son las tres preguntas?</span><span class="a">¿Es de alguien? ¿Es confidencial o estratégico? ¿Puedo usarlo aquí?</span></button>
-  <button class="flip"><span class="q">Nombra una decisión que no se delega.</span><span class="a">Sobre personas, dinero, lo que se promete a un cliente o lo que se publica como verdad.</span></button>
-  <button class="flip"><span class="q">¿Qué pasa en una conversación muy larga?</span><span class="a">Lo más antiguo puede dejar de pesar. Tarea nueva, conversación nueva.</span></button>
- </div></div>
+<section class="scene" data-title="Repaso de ayer" data-theme="light">
+ <div><p class="kicker">Repaso de ayer · 5 minutos</p><h2>Lo de ayer, <span class="cy">en cinco frases</span></h2>
+ <p class="pq"><b>Para qué:</b> tenerlo a mano para usarlo hoy mismo.</p>
+ <ol class="steps big">
+  <li class="rv" data-rv="1"><b>Predice, no sabe.</b> Escribe lo más probable y suena seguro aunque invente.</li>
+  <li class="rv" data-rv="2"><b>A·B·C·D:</b> dale la fuente, limítala, pide el rastro y contrasta tú.</li>
+  <li class="rv" data-rv="3"><b>Antes de pegar:</b> ¿es de alguien?, ¿es confidencial?, ¿puedo usarla aquí? 🟢 🟡 🔴</li>
+  <li class="rv" data-rv="4"><b>La IA propone, una persona decide:</b> personas, dinero, clientes y lo que se publica.</li>
+  <li class="rv" data-rv="5"><b>Nuestros acuerdos</b> son las reglas del equipo, escritas por el equipo.</li></ol>
+ <p class="thread rv" data-rv="6">En el chat: <b>¿cuál de las cinco usarías hoy en tu trabajo?</b></p></div>
 </section>
-
-<section class="scene" data-title="El reto de ayer" data-theme="light">
- <div class="two"><div><p class="kicker">El reto de ayer · 7 minutos</p><h2>¿Qué tuviste que <span class="am">corregir</span>?</h2>
- <p class="pq"><b>Para qué:</b> usar sus propios tropiezos como material de hoy.</p>
- <p class="lede">Cuéntanos tu instrucción y lo que no salió bien. <b>Los errores de hoy son el material de esta sesión.</b></p></div>
- <div class="panel"><h3>Escucha y anota los patrones</h3><ul class="dots"><li>Resultado <b>genérico</b>, "de plantilla"</li><li>Datos o cifras <b>inventados</b></li><li>Tono que no era para <b>ese lector</b></li><li>Muy largo, muy corto, <b>formato equivocado</b></li></ul></div></div>
+<section class="scene" data-title="Resultado en 20 minutos" data-theme="light">
+ <div class="two"><div><p class="kicker">Primero lo hacen · 20 minutos</p><h2>Un resultado útil <span class="cy">con tu tarea</span></h2>
+ <p class="pq"><b>Para qué:</b> salir de aquí con algo que puedes usar mañana.</p>
+ <p class="muted">Abre la pestaña de tu área: <a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/practica.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/practica.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/practica.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button></p>
+ <div class="timer inline" data-seconds="900" style="margin:3vh 0 0"><p role="timer">15:00</p><button type="button">Iniciar</button></div></div>
+ <div class="panel"><ol class="steps">
+  <li>Abre la pestaña de <b>tu área</b>.</li>
+  <li>Copia la instrucción y pégala en <b>tu ChatGPT</b>.</li>
+  <li>Lee el resultado: <b>¿lo enviarías así?</b></li>
+  <li>Escribe en el chat <b>qué tendrías que corregir</b>.</li></ol>
+  <p class="muted small">Todos los datos son ficticios.</p></div></div>
 </section>
-
-<section class="scene" data-title="Duelo de instrucciones" data-theme="light">
- <div><p class="kicker">Duelo de instrucciones · parejas · 15 minutos</p><h2>Misma tarea, <span class="cy">dos instrucciones</span></h2>
- <p class="pq"><b>Para qué:</b> notar la diferencia antes de ponerle nombre.</p>
- <div class="duel">
-  <article class="panel"><span class="tag">A</span><p class="chat small" id="duelA">Escribe la descripción de un taller de Excel.</p><button data-copy="duelA">Copiar A</button></article>
-  <article class="panel"><span class="tag">B</span><p class="chat small" id="duelB">Redacta la descripción de un taller de Excel intermedio para nuestro catálogo en línea. Somos una empresa de capacitación; el público son responsables administrativos de pymes que ya usan Excel básico. El taller dura 6 horas en línea. Usa solo estos temas: tablas dinámicas, BUSCARX, validación de datos y gráficos. Máximo 120 palabras, tono claro y profesional, un título, tres beneficios en viñetas y una llamada a la acción. Antes de redactar, hazme hasta 3 preguntas si te falta información; al final, señala lo que hayas supuesto.</p><button data-copy="duelB">Copiar B</button></article>
- </div>
- <div class="row"><span class="muted">Al volver: ¿cuál publicarías tal cual? Vota con una reacción.</span><span class="muted" id="copied" hidden>¡Copiado!</span>
- <div class="timer inline" data-seconds="900"><p role="timer">15:00</p><button type="button">Iniciar</button></div></div></div>
-</section>
-
 <section class="scene" data-title="Anatomía" data-theme="light">
  <div class="two"><div><p class="kicker">Lo que acaban de hacer</p><h2>Cinco ingredientes de una <span class="cy">buena instrucción</span></h2>
  <p class="pq"><b>Para qué:</b> saber qué le falta a una instrucción que no funciona.</p>
@@ -278,8 +270,94 @@ body.light .foot{color:#776F64}
   <span class="seg" data-p="fmt">Máximo 120 palabras, tono claro y profesional, un título, tres beneficios en viñetas y una llamada a la acción.</span>
   <span class="seg" data-p="ver">Antes de redactar, hazme hasta 3 preguntas si te falta información; al final, señala lo que hayas supuesto.</span></p></div></div>
 </section>
-
-<section class="scene" data-title="Constructor" data-theme="light">
+<section class="scene" data-title="Qué modelo usar" data-theme="light">
+ <div class="two"><div><p class="kicker">Elegir modelo · 6 minutos</p><h2>¿Qué modelo uso <span class="cy">para qué</span>?</h2>
+ <p class="pq"><b>Para qué:</b> no esperar de más donde no hace falta, ni quedarse corto en lo difícil.</p>
+ <p class="lede rv" data-rv="4"><b>Empieza en Instant.</b> Sube el nivel cuando la tarea tenga varios pasos o mucho material. <b>Más razonamiento no es más verdad:</b> A·B·C·D sigue aplicando.</p>
+ <p class="muted small rv" data-rv="4">Fuente: Centro de ayuda de OpenAI, «Choosing a model in ChatGPT», diciembre de 2026. Los nombres y menús cambian con frecuencia.</p></div>
+ <div class="panel"><ol class="steps">
+  <li class="rv" data-rv="1"><b>Instant (el que viene por defecto):</b> respuestas rápidas, correos cortos, reformular un texto.</li>
+  <li class="rv" data-rv="2"><b>Más razonamiento (Medium o High):</b> comparar opciones, tareas de varios pasos, analizar un documento.</li>
+  <li class="rv" data-rv="3"><b>Pro:</b> lo largo y exigente, como comparar varias propuestas o reportes. Tarda más.</li></ol>
+  <p class="muted small rv" data-rv="3" style="margin-top:2vh"><b>Los nombres:</b> Luna, respuestas rápidas · Terra, uso general (resumir, leer una captura) · Sol, equilibrio entre velocidad y razonamiento · Astra, proyectos exigentes.</p></div></div>
+</section>
+<section class="scene" data-title="Conversar, no disparar" data-theme="light">
+ <div class="two"><div><p class="kicker">Iterar · 3 minutos</p><h2>La primera respuesta es <span class="am">un borrador</span></h2>
+ <p class="pq"><b>Para qué:</b> mejorar un resultado sin empezar de cero.</p>
+ <p class="lede">Una buena instrucción no se escribe: <b>se conversa</b>. Y si la conversación se desvió, empieza otra con la versión mejorada.</p>
+ <p class="muted">En vivo, tres rondas: genérico → para su público → revisado contra el temario.</p></div>
+ <div class="panel"><ol class="steps big">
+  <li><b>Pide que te pregunte.</b> "¿Qué necesitas saber para hacerlo mejor?"</li>
+  <li><b>Pide opciones.</b> "Dame tres versiones con enfoques distintos."</li>
+  <li><b>Corrige con criterio.</b> "Más corto, sin tecnicismos, y quita lo que no está en el temario."</li></ol></div></div>
+</section>
+<section class="scene" data-title="Práctica por equipos" data-theme="light">
+ <div class="two"><div><p class="kicker">Práctica por equipos · 30 minutos</p><h2>Ahora con <span class="cy">su tarea real</span></h2>
+ <p class="pq"><b>Para qué:</b> aplicarlo a una tarea real de su área.</p>
+ <p class="lede">Mejoren <b>el resultado de hace rato</b> conversando con la IA y agreguen <b>lo que solo ustedes saben de su trabajo</b>. Elijan su altura.</p><p class="muted"><a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/practica.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/practica.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/practica.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button></p>
+ <div class="timer inline" data-seconds="1800" style="margin:3vh 0 0"><p role="timer">30:00</p><button type="button">Iniciar</button></div></div>
+ <div class="panel"><ol class="steps">
+  <li><b>Altura 1:</b> mejoren el resultado una vez, conversando.</li>
+  <li><b>Altura 2:</b> además, prueben con dos situaciones distintas de la misma tarea y ajusten la instrucción para que sirva en ambas.</li>
+  <li><b>Altura 3:</b> además, pruébenla con un caso en el que la IA <b>no</b> debería responder (por ejemplo, si le piden datos personales) y agreguen esa regla.</li></ol>
+  <p class="muted">Guarden su <b>mejor versión</b>: va a la biblioteca del equipo.</p></div></div>
+</section>
+<section class="scene" data-title="Pausa" data-theme="dark" data-activity=".02">
+ <div class="center"><p class="kicker">Pausa</p><h2>Cinco minutos para <span class="cy">estirarse</span></h2>
+ <div class="timer" data-seconds="300"><p role="timer">5:00</p><button type="button">Iniciar</button></div></div>
+</section>
+<section class="scene" data-title="El revisor desconfiado" data-theme="light">
+ <div class="two"><div><p class="kicker">El revisor desconfiado · parejas · 15 minutos</p><h2>Antes de usar un resultado, <span class="am">revísalo</span></h2>
+ <p class="pq"><b>Para qué:</b> no usar ningún resultado sin revisarlo.</p>
+ <p class="lede">Uno muestra su resultado; el otro lo revisa con esta lista. <b>Luego cambian.</b></p>
+ <p class="muted">Con <b>A·B·C·D</b>: ¿tenía fuente?, ¿la limitó?, ¿dice de dónde sale cada dato?, ¿lo contrastaron ustedes?</p>
+ <div class="timer inline" data-seconds="900" style="margin:3vh 0 0"><p role="timer">15:00</p><button type="button">Iniciar</button></div></div>
+ <div class="panel" id="check">
+  <label class="ck"><input type="checkbox"> ¿Responde exactamente lo que se pidió?</label>
+  <label class="ck"><input type="checkbox"> ¿Las cifras, nombres y citas tienen una fuente que puedo abrir?</label>
+  <label class="ck"><input type="checkbox"> ¿Agregó algo que no estaba en mis fuentes?</label>
+  <label class="ck"><input type="checkbox"> ¿El razonamiento tiene sentido de principio a fin?</label>
+  <label class="ck"><input type="checkbox"> ¿Tiene información que no debería salir de la empresa?</label>
+  <label class="ck"><input type="checkbox"> ¿El tono y el formato sirven para quien lo va a leer?</label>
+  <label class="ck"><input type="checkbox"> ¿Puedo hacerme responsable de este resultado después de verificarlo?</label>
+  <div class="row"><b id="check-score"></b><button id="check-reset">Reiniciar</button></div></div></div>
+</section>
+<section class="scene" data-title="Confirmar la tarea" data-theme="light">
+ <div><p class="kicker">Muestra y confirmación · 20 minutos</p><h2>Mañana, su instrucción se vuelve <span class="cy">un asistente</span></h2>
+ <p class="pq"><b>Para qué:</b> llegar mañana con la tarea confirmada después de practicarla.</p>
+ <p class="lede">Cada equipo muestra su <b>antes y después</b> en 3 minutos: el primer resultado, el mejorado y qué cambió.</p>
+ <p class="muted">La tarea se eligió el lunes. Hoy se <b>confirma o se ajusta</b> con lo que aprendieron: <b>frecuente, que consuma tiempo, con riesgo controlable y que se pueda practicar con datos ficticios.</b></p>
+ <div class="etable" id="tasks"></div>
+ <div class="row"><button class="prim" id="dl-task">Descargar tareas</button></div></div>
+</section>
+<section class="scene" data-title="Biblioteca viva" data-theme="light">
+ <div><p class="kicker">Biblioteca viva · 15 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
+ <p class="pq"><b>Para qué:</b> no reinventar la instrucción cada vez.</p>
+ <p class="muted">Antes de guardarla: ¿resuelve una tarea concreta? ¿Define el formato? ¿Tiene restricciones? ¿Dice qué hacer si falta información? ¿Pide revisión humana?</p>
+ <div class="etable" id="lib"></div>
+ <div class="row"><button class="prim" id="dl-lib">Descargar biblioteca</button><span class="muted">Se guarda sola en este navegador</span></div></div>
+</section>
+<section class="scene" data-title="Lo que te llevas" data-theme="light">
+ <div class="two"><div><p class="kicker">Lo que te llevas hoy</p><h2>Ya sabes <span class="cy">pedir</span> y <span class="am">revisar</span></h2>
+ <ul class="dots big"><li>Los cinco ingredientes de una buena instrucción.</li><li>Tres movimientos para iterar.</li><li>Una lista para revisar antes de usar un resultado.</li><li>La biblioteca de instrucciones de tu equipo.</li></ul></div>
+ <div class="panel"><h3>Reto para mañana · elige tu altura</h3>
+ <ol class="steps"><li><b>Altura 1:</b> usa la instrucción de tu equipo en una situación nueva.</li><li><b>Altura 2:</b> trae un caso difícil o raro de esa tarea.</li><li><b>Altura 3:</b> trae un caso en el que la IA <b>no</b> debería responder (por ejemplo, porque pide datos sensibles).</li></ol>
+ <p class="muted">Esos casos serán las pruebas del asistente.</p></div></div>
+</section>
+<section class="scene" data-title="Cierre" data-theme="dark" data-activity=".04">
+ <div><p class="kicker">Cierre</p><h2>En el chat:<br><span class="cy">"Lo que más me sirvió hoy fue…"</span></h2>
+ <p class="lede">Sesión 3 · <b>Construir y aplicar</b> · miércoles 30, 12:00 a 15:00</p></div>
+</section>
+<div hidden aria-hidden="true" id="retired-scenes"><section class="retired" data-title="Duelo de instrucciones" data-theme="light" >
+ <div><p class="kicker">Duelo de instrucciones · parejas · 15 minutos</p><h2>Misma tarea, <span class="cy">dos instrucciones</span></h2>
+ <p class="pq"><b>Para qué:</b> notar la diferencia antes de ponerle nombre.</p>
+ <div class="duel">
+  <article class="panel"><span class="tag">A</span><p class="chat small" id="duelA">Escribe la descripción de un taller de Excel.</p><button data-copy="duelA">Copiar A</button></article>
+  <article class="panel"><span class="tag">B</span><p class="chat small" id="duelB">Redacta la descripción de un taller de Excel intermedio para nuestro catálogo en línea. Somos una empresa de capacitación; el público son responsables administrativos de pymes que ya usan Excel básico. El taller dura 6 horas en línea. Usa solo estos temas: tablas dinámicas, BUSCARX, validación de datos y gráficos. Máximo 120 palabras, tono claro y profesional, un título, tres beneficios en viñetas y una llamada a la acción. Antes de redactar, hazme hasta 3 preguntas si te falta información; al final, señala lo que hayas supuesto.</p><button data-copy="duelB">Copiar B</button></article>
+ </div>
+ <div class="row"><span class="muted">Al volver: ¿cuál publicarías tal cual? Vota con una reacción.</span><span class="muted" id="copied" hidden>¡Copiado!</span>
+ <div class="timer inline" data-seconds="900"><p role="timer">15:00</p><button type="button">Iniciar</button></div></div></div>
+</section><section class="retired" data-title="Constructor" data-theme="light" >
  <div><p class="kicker">Herramienta · constructor de instrucciones</p><h2>Arma tu instrucción <span class="cy">ingrediente por ingrediente</span></h2>
  <p class="pq"><b>Para qué:</b> armar una instrucción completa sin olvidar nada.</p>
  <div class="builder">
@@ -293,80 +371,7 @@ body.light .foot{color:#776F64}
   <div class="panel"><div class="meter"><span id="b-count"></span><span class="track" id="b-meter"><i></i></span></div>
    <pre id="b-out"></pre><div class="row"><button class="prim" id="b-copy">Copiar instrucción</button><span class="muted" id="b-copied" hidden>¡Copiada!</span></div></div>
  </div></div>
-</section>
-
-<section class="scene" data-title="Conversar, no disparar" data-theme="light">
- <div class="two"><div><p class="kicker">Iterar</p><h2>La primera respuesta es <span class="am">un borrador</span></h2>
- <p class="pq"><b>Para qué:</b> mejorar un resultado sin empezar de cero.</p>
- <p class="lede">Una buena instrucción no se escribe: <b>se conversa</b>. Y si la conversación se desvió, empieza otra con la versión mejorada.</p>
- <p class="muted">En vivo, tres rondas: genérico → para su público → revisado contra el temario.</p></div>
- <div class="panel"><ol class="steps big">
-  <li><b>Pide que te pregunte.</b> "¿Qué necesitas saber para hacerlo mejor?"</li>
-  <li><b>Pide opciones.</b> "Dame tres versiones con enfoques distintos."</li>
-  <li><b>Corrige con criterio.</b> "Más corto, sin tecnicismos, y quita lo que no está en el temario."</li></ol></div></div>
-</section>
-
-<section class="scene" data-title="Pausa" data-theme="dark" data-activity=".02">
- <div class="center"><p class="kicker">Pausa</p><h2>Cinco minutos para <span class="cy">estirarse</span></h2>
- <div class="timer" data-seconds="300"><p role="timer">5:00</p><button type="button">Iniciar</button></div></div>
-</section>
-
-<section class="scene" data-title="Práctica por equipos" data-theme="light">
- <div class="two"><div><p class="kicker">Práctica por equipos · 28 minutos</p><h2>Ahora con <span class="cy">su tarea real</span></h2>
- <p class="pq"><b>Para qué:</b> aplicarlo a una tarea real de su área.</p>
- <p class="lede">Usen el constructor con <b>la tarea que eligieron el lunes</b> y <b>lo que escribieron el lunes sobre su experiencia</b>. Datos ficticios o públicos. Elijan su altura.</p>
- <div class="timer inline" data-seconds="1680" style="margin:3vh 0 0"><p role="timer">28:00</p><button type="button">Iniciar</button></div></div>
- <div class="panel"><ol class="steps">
-  <li><b>Altura 1:</b> escriban la instrucción con los 5 ingredientes, pruébenla y corrijan una vez.</li>
-  <li><b>Altura 2:</b> además, prueben con dos situaciones distintas de la misma tarea y ajusten la instrucción para que sirva en ambas.</li>
-  <li><b>Altura 3:</b> además, agreguen un ejemplo de buen resultado dentro de la instrucción y comparen la diferencia.</li></ol>
-  <p class="muted">Guarden su <b>mejor versión</b>: va a la biblioteca del equipo.</p></div></div>
-</section>
-
-<section class="scene" data-title="El revisor desconfiado" data-theme="light">
- <div class="two"><div><p class="kicker">El revisor desconfiado · parejas · 17 minutos</p><h2>Antes de usar un resultado, <span class="am">revísalo</span></h2>
- <p class="pq"><b>Para qué:</b> no usar ningún resultado sin revisarlo.</p>
- <p class="lede">Uno muestra su resultado; el otro lo revisa con esta lista. <b>Luego cambian.</b></p>
- <div class="timer inline" data-seconds="1020" style="margin:3vh 0 0"><p role="timer">17:00</p><button type="button">Iniciar</button></div></div>
- <div class="panel" id="check">
-  <label class="ck"><input type="checkbox"> ¿Responde exactamente lo que se pidió?</label>
-  <label class="ck"><input type="checkbox"> ¿Las cifras, nombres y citas tienen una fuente que puedo abrir?</label>
-  <label class="ck"><input type="checkbox"> ¿Agregó algo que no estaba en mis fuentes?</label>
-  <label class="ck"><input type="checkbox"> ¿El razonamiento tiene sentido de principio a fin?</label>
-  <label class="ck"><input type="checkbox"> ¿Tiene información que no debería salir de la empresa?</label>
-  <label class="ck"><input type="checkbox"> ¿El tono y el formato sirven para quien lo va a leer?</label>
-  <label class="ck"><input type="checkbox"> ¿Puedo hacerme responsable de este resultado después de verificarlo?</label>
-  <div class="row"><b id="check-score"></b><button id="check-reset">Reiniciar</button></div></div></div>
-</section>
-
-<section class="scene" data-title="Biblioteca viva" data-theme="light">
- <div><p class="kicker">Biblioteca viva · 20 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
- <p class="pq"><b>Para qué:</b> no reinventar la instrucción cada vez.</p>
- <p class="muted">Antes de guardarla: ¿resuelve una tarea concreta? ¿Define el formato? ¿Tiene restricciones? ¿Dice qué hacer si falta información? ¿Pide revisión humana?</p>
- <div class="etable" id="lib"></div>
- <div class="row"><button class="prim" id="dl-lib">Descargar biblioteca</button><span class="muted">Se guarda sola en este navegador</span></div></div>
-</section>
-
-<section class="scene" data-title="Confirmar la tarea" data-theme="light">
- <div><p class="kicker">Con la dirección · 10 minutos</p><h2>Mañana, su instrucción se vuelve <span class="cy">un asistente</span></h2>
- <p class="pq"><b>Para qué:</b> llegar mañana con la tarea confirmada después de practicarla.</p>
- <p class="muted">La tarea se eligió el lunes. Hoy se <b>confirma o se ajusta</b> con lo que aprendieron: <b>frecuente, que consuma tiempo, con riesgo controlable y que se pueda practicar con datos ficticios.</b></p>
- <div class="etable" id="tasks"></div>
- <div class="row"><button class="prim" id="dl-task">Descargar tareas</button></div></div>
-</section>
-
-<section class="scene" data-title="Lo que te llevas" data-theme="light">
- <div class="two"><div><p class="kicker">Lo que te llevas hoy</p><h2>Ya sabes <span class="cy">pedir</span> y <span class="am">revisar</span></h2>
- <ul class="dots big"><li>Los cinco ingredientes de una buena instrucción.</li><li>Tres movimientos para iterar.</li><li>Una lista para revisar antes de usar un resultado.</li><li>La biblioteca de instrucciones de tu equipo.</li></ul></div>
- <div class="panel"><h3>Reto para mañana · elige tu altura</h3>
- <ol class="steps"><li><b>Altura 1:</b> usa la instrucción de tu equipo en una situación nueva.</li><li><b>Altura 2:</b> trae un caso difícil o raro de esa tarea.</li><li><b>Altura 3:</b> trae un caso en el que la IA <b>no</b> debería responder (por ejemplo, porque pide datos sensibles).</li></ol>
- <p class="muted">Esos casos serán las pruebas del asistente.</p></div></div>
-</section>
-
-<section class="scene" data-title="Cierre" data-theme="dark" data-activity=".04">
- <div><p class="kicker">Cierre</p><h2>En el chat:<br><span class="cy">"Lo que más me sirvió hoy fue…"</span></h2>
- <p class="lede">Sesión 3 · <b>Construir y aplicar</b> · miércoles 30, 12:00 a 15:00</p></div>
-</section>
+</section></div>
 </main>
 <nav id="hud"><button id="prev" aria-label="Anterior">←</button><span id="progress"><i></i></span><span id="counter"></span><button id="next" aria-label="Siguiente">→</button><span>F pantalla completa · L claro/oscuro</span></nav>
 <aside id="notes" hidden><div id="notes-text"></div></aside>
@@ -4762,4 +4767,9 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script></body></html>
+</script><script>(()=>{const cur=()=>document.querySelector('.scene.is-on');
+const step=()=>{const s=cur();if(!s)return false;const left=[...s.querySelectorAll('.rv:not(.on)')];if(!left.length)return false;const n=Math.min(...left.map(e=>+e.dataset.rv||1));left.filter(e=>(+e.dataset.rv||1)===n).forEach(e=>e.classList.add('on'));return true};
+window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable&&step()){e.preventDefault();e.stopImmediatePropagation()}},true);
+const nx=document.querySelector('#next');if(nx)nx.addEventListener('click',e=>{if(step()){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();</script><script>document.addEventListener('click',e=>{const b=e.target.closest('.cplink');if(!b)return;e.stopPropagation();navigator.clipboard.writeText(b.dataset.url).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar enlace',2000)})},true);</script>
+</body></html>
