@@ -361,6 +361,21 @@ Recomienda un cambio solo si resuelve una necesidad clara. Todavía no diseñes 
     <tr><td>Video</td><td>Entender un video, identificar momentos clave, revisar una presentación, resumir lo que se ve y se dice</td><td>Grabaciones de reuniones o presentaciones</td></tr>
    </tbody></table></div>
   <p class="note" style="margin-top:8px">Las conexiones con otras aplicaciones (unidades, calendarios, mensajería) dependen de tu cuenta y de lo que autorice la dirección. En tu plan, anota en «Contexto» qué capacidad usa cada paso y por qué.</p>
+  <h3 style="margin-top:22px">Actividad: elige una capacidad para una fase</h3>
+  <p>Sigue en la <b>misma conversación</b> de ChatGPT. Vuelve a la fase que identificaste en el Paso 2 y decide si necesita información o apoyo además de unas instrucciones claras y del razonamiento que ya elegiste.</p>
+  <pre class="prompt" id="c-prompt">Volvamos a la fase que identificamos antes. ¿Necesita una capacidad adicional además del chat y de la elección de razonamiento que ya registramos?
+
+Elige la opción más sencilla que sirva: un archivo o fragmento, análisis de datos, búsqueda, investigación profunda, una imagen o entrada de voz, o una aplicación aprobada. Si no hace falta ninguna, responde «solo chat».
+
+Responde solo con:
+- Enfoque recomendado
+- Por qué se necesita
+- Qué tengo que proporcionar yo
+- Qué debo verificar
+
+No recomiendes una capacidad a menos que resuelva una necesidad concreta. Todavía no diseñes el resto del flujo.</pre>
+  <div class="row"><button class="btn" id="c-copy" type="button">Copiar instrucción</button><span class="saved" id="c-st" role="status"></span></div>
+  <p class="note">Revisa la recomendación y agrégala a tu plan solo si resuelve una necesidad real. Antes de seguir: ¿esta capacidad aporta la información o el apoyo que la fase de verdad necesita?, ¿qué tengo que proporcionar o verificar yo? «Solo chat» también es una buena respuesta.</p>
 
  </div></div>
  <div class="band"><div class="wrap two">
@@ -520,6 +535,7 @@ function qrender(){qz.innerHTML=QZ.map(([s],i)=>'<div class="q" id="q'+i+'"><lab
 qrender();
 document.getElementById('q-check').addEventListener('click',()=>{let n=0;QZ.forEach(([,a],i)=>{const v=document.getElementById('qs'+i).value,row=document.getElementById('q'+i);row.classList.remove('ok','no');if(v==='')return;const ok=+v===a;if(ok)n++;row.classList.add(ok?'ok':'no')});qst.textContent=n+' de '+QZ.length+' correctas'+(n===QZ.length?'. ¡Muy bien!':'. Revisa las marcadas en naranja.')});
 document.getElementById('q-reset').addEventListener('click',qrender);
+document.getElementById('c-copy').addEventListener('click',async()=>{const s=document.getElementById('c-st');try{await navigator.clipboard.writeText(document.getElementById('c-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* paso 3: instrucción con archivo */
