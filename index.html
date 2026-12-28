@@ -187,6 +187,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </ol>
  </div></div>
 
+ <div class="band"><div class="wrap two">
+  <div><p class="kicker">Aprende con ChatGPT</p><h2>Ten ChatGPT abierto mientras aprendes</h2>
+   <p>Lo que le escribes a ChatGPT se llama <b>instrucción</b> (en inglés, <i>prompt</i>). No necesitas saber de tecnología para hacerlo bien: escribir una buena instrucción es, sobre todo, comunicarte con claridad.</p>
+   <p>Durante el curso y después, puedes pedirle que:</p>
+   <ul class="dots"><li>Te explique un concepto con palabras más sencillas.</li><li>Te dé ejemplos relacionados con tu puesto.</li><li>Te ayude a practicar algo que vimos.</li><li>Te haga preguntas sobre un tema que acabas de estudiar.</li><li>Te sugiera formas de aplicar la IA en tu trabajo.</li></ul></div>
+  <div class="card"><h3>Actividad: mira cómo te puede ayudar</h3>
+   <p>Elige un tipo de tarea sencilla, copia la instrucción y pégala en ChatGPT.</p>
+   <div class="tabs" id="lt-tabs" role="group" aria-label="Tipo de tarea"></div>
+   <input class="txt" id="lt-o" placeholder="Describe tu tarea en una línea" hidden style="margin-bottom:8px">
+   <pre class="prompt" id="lt-prompt" aria-live="polite"></pre>
+   <div class="row"><button class="btn" id="lt-copy" type="button">Copiar instrucción</button><span class="saved" id="lt-st" role="status"></span></div>
+   <p class="note">Revisa las tres sugerencias y quédate con una que te sirva. No hace falta compartir información sensible, privada o confidencial: una buena tarea de práctica es concreta y lo bastante pequeña para mejorarla durante el curso.</p></div>
+ </div></div>
+
  <div class="band soft"><div class="wrap">
   <p class="kicker">Cómo vamos a trabajar</p>
   <h2>Primero lo hacen, después lo nombramos</h2>
@@ -680,6 +694,12 @@ document.getElementById('b-copy').addEventListener('click',async()=>{const s=doc
 document.getElementById('t-copy').addEventListener('click',async()=>{const s=document.getElementById('t-st');try{await navigator.clipboard.writeText(document.getElementById('t-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('s-copy').addEventListener('click',async()=>{const s=document.getElementById('s-st');try{await navigator.clipboard.writeText(document.getElementById('s-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('v-copy').addEventListener('click',async()=>{const s=document.getElementById('v-st');try{await navigator.clipboard.writeText(document.getElementById('v-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+const LT=[['Redactar','redactar una actualización breve de un proyecto'],['Resumir','resumir notas e ideas'],['Explicar','explicar un tema a un público específico'],['Planear','planear una reunión'],['Generar ideas','generar ideas para una actividad'],['Organizar','organizar mi trabajo o el de otras personas'],['Otra','']];
+(()=>{const tb=document.getElementById('lt-tabs'),o=document.getElementById('lt-o'),p=document.getElementById('lt-prompt');let k=+(ls.get('lt')||0);if(!(k>=0&&k<LT.length))k=0;
+const upd=()=>{const tarea=k===LT.length-1?(o.value.trim()||'[describe tu tarea]'):LT[k][1];p.textContent='Quiero usar ChatGPT para ayudarme con esta tarea: '+tarea+'.\nDame tres formas prácticas en que podrías ayudarme. Que sean sencillas, y dime cuál sería el mejor punto de partida.'};
+const draw=()=>{tb.innerHTML='';LT.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed',i===k?'true':'false');b.addEventListener('click',()=>{k=i;ls.set('lt',String(i));draw()});tb.appendChild(b)});o.hidden=k!==LT.length-1;upd()};
+o.value=ls.get('lt-o')||'';o.addEventListener('input',()=>{ls.set('lt-o',o.value);upd()});draw();
+document.getElementById('lt-copy').addEventListener('click',async()=>{const s=document.getElementById('lt-st');try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copiada. Pégala en ChatGPT.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});})();
 document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* paso 3: instrucción con archivo */
