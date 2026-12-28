@@ -117,7 +117,7 @@ pre.prompt{white-space:pre-wrap;font:15px/1.55 "Atkinson Hyperlegible",sans-seri
 .mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .mm .ex{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
 @media (max-width:820px){.mm{grid-template-columns:minmax(0,1fr)}}
-table.cap{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}table.cap th,table.cap td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}table.cap th{background:var(--navy);color:#fff}table.cap td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+table.cap{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}table.cap th,table.cap td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}table.cap th{background:var(--navy);color:#fff}table.cap td:first-child{font-weight:700;color:var(--navy)}
 @media (max-width:820px){table.cap{font-size:14px}table.cap td,table.cap th{padding:7px}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .saved{font-size:15px;color:var(--mute)}
@@ -215,6 +215,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div><p class="kicker" style="color:#FFC889">Tu plan</p><h1>Mi plan de flujo de trabajo</h1>
   <p>Una instrucción ayuda con una tarea. Un flujo de trabajo une varias tareas en un proceso que se repite, y cada paso tiene su información, su propósito y su punto de revisión. La IA puede ayudar en varios pasos, pero el flujo es tuyo: tú decides el objetivo, das el contexto, pones los límites y decides qué está listo para usarse.</p></div>
  </div></div>
+ <div class="band"><div class="wrap two">
+  <div><h2>Tú llevas el mando</h2>
+   <p>Un flujo de trabajo es una serie de pasos conectados que te lleva de un objetivo a un resultado útil. Cuando usas ChatGPT dentro de un flujo, mantienes el control así:</p>
+   <ul class="dots"><li>Divides el trabajo en pasos más pequeños.</li><li>Le das a ChatGPT el contexto adecuado.</li><li>Eliges la capacidad más sencilla que sirva en cada paso.</li><li>Haces una pausa para revisar antes de avanzar.</li></ul></div>
+  <div class="card soft"><h3>En una frase</h3><p>No le pidas a ChatGPT todo el trabajo de una vez. Guíalo paso a paso y revisa antes de seguir.</p><p class="note" style="margin-top:8px">Empieza por el objetivo, divide en pasos, decide dónde ayuda ChatGPT y agrega puntos de revisión.</p></div>
+ </div></div>
  <div class="band"><div class="wrap">
   <h2>Las cinco partes de tu plan</h2>
   <div class="steps5">
@@ -240,6 +246,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
  </div></div>
  <div class="band"><div class="wrap">
   <p class="kicker">Paso 1</p><h2>Define el objetivo de tu flujo</h2>
+  <p>Antes de dividir el flujo en pasos, asegúrate de que el objetivo sea claro: qué quieres lograr y para qué te servirá el resultado final.</p>
+  <div style="overflow-x:auto"><table class="cap">
+   <thead><tr><th>Demasiado amplio</th><th>Más claro</th></tr></thead>
+   <tbody>
+    <tr><td>«Ayúdame a preparar mi reunión semanal.»</td><td>«Crea un flujo para preparar mi reunión semanal de seguimiento con la estructura de tres partes de mi equipo. Toma como referencia órdenes del día anteriores.»</td></tr>
+    <tr><td>«Ayúdame a analizar los números.»</td><td>«Crea un flujo para convertir los datos de esta semana en las tres actualizaciones que necesita mi reunión.»</td></tr>
+    <tr><td>«Ayúdame a escribir el resumen.»</td><td>«Crea un flujo para redactar un resumen claro, listo para quien lo recibe, con las decisiones y acciones de mi reunión.»</td></tr>
+   </tbody></table></div>
+  <p class="note" style="margin-top:8px;margin-bottom:16px">Un objetivo claro le da dirección al flujo y te ayuda a decidir si cada paso sirve.</p>
   <p>Elige tu flujo, el resultado útil y quién lo recibe. Se arma una instrucción para que ChatGPT te proponga dos versiones del objetivo.</p>
   <div class="sel3">
    <div><label class="f" for="w-flujo">Flujo de trabajo recurrente</label><select id="w-flujo"></select><input class="txt" id="w-flujo-o" placeholder="Describe tu flujo" hidden style="margin-top:8px"></div>
