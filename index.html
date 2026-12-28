@@ -294,6 +294,30 @@ Recomienda un cambio solo si resuelve una necesidad clara. Todavía no diseñes 
   <p class="note">Revisa la recomendación y agrégala a tu plan solo si estás de acuerdo en que esa fase lo necesita. Antes de anotarla: ¿el cambio resuelve una necesidad concreta?, ¿qué voy a tener que verificar yo?</p>
   <p class="note">En tu plan: anota en «Pasos» cuáles son rápidos y cuáles necesitan más razonamiento.</p>
  </div></div>
+
+ <div class="band"><div class="wrap">
+  <p class="kicker">Paso 3</p><h2>Capacidades: qué necesita cada paso</h2>
+  <p>El razonamiento ayuda a ChatGPT a resolver un problema. Las <b>capacidades</b> le ayudan a usar información, formatos o herramientas que no están en la conversación: un archivo, datos en tabla, fuentes actuales, una imagen, una nota de voz o una herramienta conectada y aprobada.</p>
+  <div class="two">
+   <div class="card"><h3>Usa razonamiento cuando…</h3><p>el paso pide planear, comparar, cuidar restricciones o revisar.</p></div>
+   <div class="card"><h3>Usa otra capacidad cuando…</h3><p>el paso necesita información o un formato que no está en el chat: un informe, una política, una hoja de cálculo, una presentación, una transcripción, notas de reunión, un CSV o una ficha de proyecto.</p></div>
+  </div>
+  <p class="note" style="margin-top:10px"><b>Regla:</b> elige la capacidad más sencilla que le dé al paso lo que de verdad necesita. A veces basta una conversación: si el paso se resuelve con instrucciones claras y contexto seguro dentro del chat, no agregues una capacidad solo porque existe.</p>
+  <h3 style="margin-top:22px">Archivos y datos</h3>
+  <p>Un archivo ancla el trabajo en información concreta, no en conocimiento general. Pero no basta con adjuntarlo: dile a ChatGPT qué fuente usar, qué hacer, qué partes importan, qué resultado necesitas y qué debe <b>señalar en lugar de adivinar</b>. Arma tu instrucción:</p>
+  <div class="sel3">
+   <div><label class="f" for="a-src">Fuente</label><input class="txt" id="a-src" placeholder="Ej.: este temario aprobado"></div>
+   <div><label class="f" for="a-task">Qué debe hacer</label><input class="txt" id="a-task" placeholder="Ej.: extraer los tres temas para la descripción"></div>
+   <div><label class="f" for="a-part">Qué partes importan más</label><input class="txt" id="a-part" placeholder="Ej.: objetivos y duración"></div>
+   <div><label class="f" for="a-out">Resultado que necesitas</label><input class="txt" id="a-out" placeholder="Ej.: una lista con la sección de donde sale cada tema"></div>
+   <div><label class="f" for="a-flag">Qué debe señalar, no adivinar</label><input class="txt" id="a-flag" placeholder="Ej.: lo que el temario no respalda"></div>
+   <div><label class="f" for="a-cols">Si son datos en tabla: columnas, unidades, fechas y términos</label><input class="txt" id="a-cols" placeholder="Ej.: «inscritos» = pagados; fechas de enero a marzo"></div>
+  </div>
+  <pre class="prompt" id="a-prompt"></pre>
+  <div class="row"><button class="btn" id="a-copy" type="button">Copiar instrucción</button><span class="saved" id="a-st" role="status"></span></div>
+  <p class="note">Ejemplo: «Usa este informe aprobado como fuente. Extrae los tres hallazgos que afectan el plan del proyecto, cita las secciones correspondientes y señala lo que el informe no respalda.» Antes de confiar en el resultado, revisa qué fuente usó, los cálculos, los supuestos y la interpretación. Con datos ficticios o autorizados, nunca con datos de clientes.</p>
+  <p class="note"><b>Regla:</b> usa un archivo o análisis de datos cuando el trabajo deba apoyarse en una fuente o tabla concreta. Usa solo el chat cuando el contexto necesario se puede explicar de forma clara y segura en la conversación.</p>
+ </div></div>
  <div class="band"><div class="wrap two">
   <div class="card">
    <h3>Mi plan</h3>
@@ -452,6 +476,15 @@ qrender();
 document.getElementById('q-check').addEventListener('click',()=>{let n=0;QZ.forEach(([,a],i)=>{const v=document.getElementById('qs'+i).value,row=document.getElementById('q'+i);row.classList.remove('ok','no');if(v==='')return;const ok=+v===a;if(ok)n++;row.classList.add(ok?'ok':'no')});qst.textContent=n+' de '+QZ.length+' correctas'+(n===QZ.length?'. ¡Muy bien!':'. Revisa las marcadas en naranja.')});
 document.getElementById('q-reset').addEventListener('click',qrender);
 document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+
+/* paso 3: instrucción con archivo */
+const AF=['a-src','a-task','a-part','a-out','a-flag','a-cols'],apre=document.getElementById('a-prompt');
+function ap(){const v=id=>document.getElementById(id).value.trim();
+ let s='Usa '+(v('a-src')||'[la fuente]')+' como fuente. '+(v('a-task')?v('a-task').charAt(0).toUpperCase()+v('a-task').slice(1):'[Qué debe hacer]')+'. Enfócate sobre todo en '+(v('a-part')||'[las partes que importan]')+'. Entrégame '+(v('a-out')||'[el resultado que necesito]')+'. Señala '+(v('a-flag')||'[lo que no debe adivinar]')+' en lugar de suponerlo.';
+ if(v('a-cols'))s+='\nPara los datos: '+v('a-cols')+'.';
+ s+='\nNo uses información que no esté en la fuente; si algo falta, dímelo.';apre.textContent=s}
+AF.forEach(id=>{const el=document.getElementById(id);const v=ls.get('zoeit-site-'+id);if(v!==null)el.value=v;el.addEventListener('input',()=>{ls.set('zoeit-site-'+id,el.value);ap()})});ap();
+document.getElementById('a-copy').addEventListener('click',async()=>{const s=document.getElementById('a-st');try{await navigator.clipboard.writeText(apre.textContent);s.textContent='Copiada. Adjunta tu archivo y pégala.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* PDF de la libreta (solo donde el navegador permite descargas) */
 const pb=document.getElementById('pdf');
