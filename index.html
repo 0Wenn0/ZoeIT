@@ -93,6 +93,15 @@ ul.dots li::marker{color:var(--orange)}
 label.f{display:block;font-weight:700;margin:14px 0 6px}
 textarea{width:100%;min-height:96px;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px}
 textarea:focus{border-color:var(--blue)}
+select,input.txt{width:100%;font:16px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+select:focus,input.txt:focus{border-color:var(--blue);outline:none}
+.sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.sel3{grid-template-columns:minmax(0,1fr)}}
+pre.prompt{white-space:pre-wrap;font:15px/1.55 "Atkinson Hyperlegible",sans-serif;background:var(--soft);border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 0}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.steps5 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps5 b{display:block;color:var(--navy)}
+@media (max-width:820px){.steps5{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .saved{font-size:15px;color:var(--mute)}
 
@@ -113,6 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <a href="#abrir-la-caja">Lun 28</a>
   <a href="#tomar-los-controles">Mar 29</a>
   <a href="#construir-la-propia">Mié 30</a>
+  <a href="#mi-flujo">Mi flujo</a>
   <a href="#mi-libreta">Mi libreta</a>
  </nav>
 </div></header>
@@ -181,6 +191,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <!-- CAPÍTULOS: se llenan desde datos -->
 <section id="v-cap" data-view="cap" hidden aria-live="polite"></section>
+
+<!-- MI FLUJO -->
+<section id="v-flujo" data-view="mi-flujo" hidden>
+ <div class="chaphead band"><div class="wrap">
+  <div><p class="kicker" style="color:#FFC889">Tu plan</p><h1>Mi plan de flujo de trabajo</h1>
+  <p>Una instrucción ayuda con una tarea. Un flujo de trabajo une varias tareas en un proceso que se repite, y cada paso tiene su información, su propósito y su punto de revisión. La IA puede ayudar en varios pasos, pero el flujo es tuyo: tú decides el objetivo, das el contexto, pones los límites y decides qué está listo para usarse.</p></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Las cinco partes de tu plan</h2>
+  <div class="steps5">
+   <div><b>1 · Objetivo</b>¿Qué debe producir este flujo?</div>
+   <div><b>2 · Contexto</b>¿Qué información, ejemplos, fuentes o límites necesita la IA?</div>
+   <div><b>3 · Pasos</b>¿Qué tareas más pequeñas llevan del inicio al resultado?</div>
+   <div><b>4 · Puntos de revisión</b>¿Qué debe verificar o decidir una persona antes de seguir?</div>
+   <div><b>5 · Resultado</b>¿Qué se entrega y quién lo usa?</div>
+  </div>
+ </div></div>
+ <div class="band warm"><div class="wrap two">
+  <div><p class="kicker">Antes de empezar</p><h2>Elige un buen flujo para practicar</h2>
+   <p>No el más grande ni el más importante: uno útil, realista para ti y de bajo riesgo mientras aprendes. Marca lo que cumple el tuyo.</p>
+   <p class="note">Evita empezar con una decisión de alto impacto o con una tarea que dependa de información que no puedes compartir. Usa datos ficticios.</p></div>
+  <div class="card" id="crit">
+   <div class="altura"><input type="checkbox" id="fc-0"><label for="fc-0"><b>Recurrente:</b> lo vas a volver a hacer.</label></div>
+   <div class="altura"><input type="checkbox" id="fc-1"><label for="fc-1"><b>Específico:</b> puedes decir de dónde parte y qué resultado quieres.</label></div>
+   <div class="altura"><input type="checkbox" id="fc-2"><label for="fc-2"><b>Revisable:</b> tú u otra persona con experiencia puede evaluar el resultado.</label></div>
+   <div class="altura"><input type="checkbox" id="fc-3"><label for="fc-3"><b>Útil:</b> mejorarlo ahorra tiempo o mejora la calidad.</label></div>
+   <div class="altura"><input type="checkbox" id="fc-4"><label for="fc-4"><b>Acotado:</b> tiene inicio, fin y una persona responsable.</label></div>
+   <div class="altura"><input type="checkbox" id="fc-5"><label for="fc-5"><b>Apropiado:</b> es seguro practicarlo con la información y las herramientas que tienes.</label></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <p class="kicker">Paso 1</p><h2>Define el objetivo de tu flujo</h2>
+  <p>Elige tu flujo, el resultado útil y quién lo recibe. Se arma una instrucción para que ChatGPT te proponga dos versiones del objetivo.</p>
+  <div class="sel3">
+   <div><label class="f" for="w-flujo">Flujo de trabajo recurrente</label><select id="w-flujo"></select><input class="txt" id="w-flujo-o" placeholder="Describe tu flujo" hidden style="margin-top:8px"></div>
+   <div><label class="f" for="w-res">Resultado útil</label><select id="w-res"></select><input class="txt" id="w-res-o" placeholder="Describe el resultado" hidden style="margin-top:8px"></div>
+   <div><label class="f" for="w-aud">¿Quién lo usa o lo recibe?</label><select id="w-aud"></select><input class="txt" id="w-aud-o" placeholder="Describe a quién" hidden style="margin-top:8px"></div>
+  </div>
+  <pre class="prompt" id="w-prompt" aria-live="polite"></pre>
+  <div class="row"><button class="btn" id="w-copy" type="button" disabled>Copiar instrucción</button><span class="saved" id="w-st" role="status">Elige las tres opciones para preparar tu instrucción.</span></div>
+  <p class="note">Elige o ajusta una de las dos versiones y guárdala abajo como el objetivo de tu plan. Antes de seguir, revisa: ¿es un flujo que de verdad puedo practicar?, ¿el resultado es tan claro que sabré si el flujo ayuda?</p>
+ </div></div>
+ <div class="band"><div class="wrap two">
+  <div class="card">
+   <h3>Mi plan</h3>
+   <label class="f" for="p-obj">1 · Objetivo</label><textarea id="p-obj"></textarea>
+   <label class="f" for="p-ctx">2 · Contexto: información, fuentes, ejemplos y límites</label><textarea id="p-ctx"></textarea>
+   <label class="f" for="p-pasos">3 · Pasos (y en cuáles ayuda la IA)</label><textarea id="p-pasos"></textarea>
+  </div>
+  <div class="card">
+   <label class="f" for="p-rev" style="margin-top:0">4 · Puntos de revisión: qué verifica o decide una persona</label><textarea id="p-rev"></textarea>
+   <label class="f" for="p-res">5 · Resultado: qué se entrega y quién lo usa</label><textarea id="p-res"></textarea>
+   <p class="note">Se guarda solo en este navegador y sale en el PDF de tu libreta.</p>
+   <div class="row"><a class="btn ghost" href="#mi-libreta">Ir a mi libreta →</a><span class="saved" id="p-st" role="status"></span></div>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><p class="note">Adaptado al español y a ZoeIT a partir de la propuesta de flujos de trabajo con ChatGPT de OpenAI Academy.</p></div></div>
+</section>
 
 <!-- LIBRETA -->
 <section id="v-libreta" data-view="mi-libreta" hidden>
@@ -266,11 +334,11 @@ function chapter(i){
  </div></div>`;
 }
 
-const cap=document.getElementById('v-cap'),ini=document.getElementById('v-inicio'),lib=document.getElementById('v-libreta');
+const cap=document.getElementById('v-cap'),ini=document.getElementById('v-inicio'),lib=document.getElementById('v-libreta'),flu=document.getElementById('v-flujo');
 function route(){
  const h=(location.hash||'#inicio').slice(1);
  const i=S.findIndex(s=>s.id===h);
- ini.hidden=!(h==='inicio'||(i<0&&h!=='mi-libreta'));lib.hidden=h!=='mi-libreta';cap.hidden=i<0;
+ ini.hidden=!(h==='inicio'||(i<0&&h!=='mi-libreta'&&h!=='mi-flujo'));lib.hidden=h!=='mi-libreta';flu.hidden=h!=='mi-flujo';cap.hidden=i<0;
  if(i>=0){cap.innerHTML=chapter(i);cap.querySelectorAll('input[type=checkbox]').forEach(c=>{c.checked=ls.get(c.id)==='1';c.addEventListener('change',()=>ls.set(c.id,c.checked?'1':'0'))})}
  document.querySelectorAll('nav.chap a').forEach(a=>{a.getAttribute('href')==='#'+(ini.hidden?h:'inicio')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(document.readyState==='complete')window.scrollTo(0,0);
@@ -288,9 +356,30 @@ const F=['n-oficio','n-tarea','n-criterio','n-uso','n-dudas'],sv=document.getEle
 F.forEach(id=>{const el=document.getElementById(id);const v=ls.get('zoeit-site-'+id);if(v!==null)el.value=v;
  el.addEventListener('input',()=>{const ok=ls.set('zoeit-site-'+id,el.value);clearTimeout(tm);tm=setTimeout(()=>{sv.textContent=ok?'Guardado en este navegador':'Este navegador no permite guardar: copia tu libreta antes de cerrar.'},400)})});
 document.getElementById('copy').addEventListener('click',async()=>{
- const txt=F.map(id=>document.querySelector('label[for='+id+']').textContent+'\n'+document.getElementById(id).value).join('\n\n');
+ const txt=F.concat(P).map(id=>document.querySelector('label[for='+id+']').textContent+'\n'+document.getElementById(id).value).join('\n\n');
  try{await navigator.clipboard.writeText(txt);sv.textContent='Copiado'}catch(e){sv.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}
 });
+
+/* mi flujo */
+const OPT={'w-flujo':['Minuta y acuerdos de la reunión semanal','Reporte semanal de avance de un proyecto','Seguimiento semanal de pendientes del equipo','Resumen semanal de comentarios recibidos y acciones','Preparación de un curso: lista de lo que falta'],
+ 'w-res':['Un resumen claro de avances, riesgos y prioridades','Un plan de acción priorizado, con responsables y siguientes pasos','Una actualización breve, adaptada a quien la recibe','Recomendaciones con evidencia para apoyar una decisión','Un documento listo para que una persona lo revise'],
+ 'w-aud':['Mi equipo','Mi jefa o jefe','La dirección','Otras áreas de ZoeIT','Clientes','Proveedores o aliados','Yo, para mi propio trabajo']};
+const OTRO='Otro: lo describo';
+Object.entries(OPT).forEach(([id,arr])=>{const s=document.getElementById(id);
+ s.innerHTML='<option value="">Elige una opción</option>'+arr.concat(OTRO).map(x=>'<option>'+esc(x)+'</option>').join('');
+ const v=ls.get('zoeit-site-'+id);if(v!==null)s.value=v;const o=document.getElementById(id+'-o');const ov=ls.get('zoeit-site-'+id+'-o');if(ov!==null)o.value=ov;
+ s.addEventListener('change',()=>{ls.set('zoeit-site-'+id,s.value);wp()});o.addEventListener('input',()=>{ls.set('zoeit-site-'+id+'-o',o.value);wp()})});
+const val=id=>{const s=document.getElementById(id),o=document.getElementById(id+'-o');o.hidden=s.value!==OTRO;return s.value===OTRO?o.value.trim():s.value};
+const wpre=document.getElementById('w-prompt'),wc=document.getElementById('w-copy'),wst=document.getElementById('w-st');
+function wp(){const a=val('w-flujo'),b=val('w-res'),c=val('w-aud'),ok=a&&b&&c;
+ wpre.textContent='Quiero mejorar este flujo de trabajo recurrente:\n'+(a||'[flujo]')+'\n\nEl resultado útil es:\n'+(b||'[resultado]')+'\n\nLas personas que lo usan o lo reciben son:\n'+(c||'[quién lo recibe]')+'\n\nConviértelo en un objetivo claro para el flujo. Dame dos versiones breves y recomienda la más clara. Que sea lo bastante específico para practicarlo durante el curso. Todavía no agregues pasos ni herramientas.';
+ wc.disabled=!ok;wst.textContent=ok?'':'Elige las tres opciones para preparar tu instrucción.'}
+wp();
+wc.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(wpre.textContent);wst.textContent='Copiada. Pégala en ChatGPT.'}catch(e){wst.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+document.querySelectorAll('#crit input').forEach(c=>{c.checked=ls.get(c.id)==='1';c.addEventListener('change',()=>ls.set(c.id,c.checked?'1':'0'))});
+const P=['p-obj','p-ctx','p-pasos','p-rev','p-res'],pst=document.getElementById('p-st');let tp;
+P.forEach(id=>{const el=document.getElementById(id);const v=ls.get('zoeit-site-'+id);if(v!==null)el.value=v;
+ el.addEventListener('input',()=>{const ok=ls.set('zoeit-site-'+id,el.value);clearTimeout(tp);tp=setTimeout(()=>{pst.textContent=ok?'Guardado en este navegador':'Este navegador no permite guardar: copia tu plan antes de cerrar.'},400)})});
 
 /* PDF de la libreta (solo donde el navegador permite descargas) */
 const pb=document.getElementById('pdf');
@@ -305,6 +394,8 @@ if(window.jspdf&&!(window.self!==window.top&&/claude/.test(document.referrer+loc
   add('Uso responsable de IA · Equipo ZoeIT · '+new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),10,'normal',[74,94,112]);y+=5;
   F.forEach(id=>{add(document.querySelector('label[for='+id+']').textContent,12,'bold',[2,82,138]);y+=1;
    add(document.getElementById(id).value.trim()||'(sin escribir)',11,'normal',[15,34,51]);y+=5});
+  if(P.some(id=>document.getElementById(id).value.trim())){add('Mi plan de flujo de trabajo',15,'bold',[0,43,69]);y+=2;
+   P.forEach(id=>{add(document.querySelector('label[for='+id+']').textContent,12,'bold',[2,82,138]);y+=1;add(document.getElementById(id).value.trim()||'(sin escribir)',11,'normal',[15,34,51]);y+=4});y+=2}
   add('Retos que marqué',12,'bold',[2,82,138]);y+=1;let any=0;
   S.forEach(s=>s.reto.forEach((r,k)=>{if(ls.get('r-'+s.id+'-'+k)==='1'){any=1;add('• '+s.t+', altura '+(k+1)+': '+r,11,'normal',[15,34,51]);y+=1}}));
   if(!any)add('(ninguno marcado todavía)',11,'normal',[74,94,112]);
