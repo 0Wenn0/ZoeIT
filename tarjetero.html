@@ -34,7 +34,7 @@ small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
 <div class="timer" id="timer"><b role="timer">8:00</b><button type="button" id="tgo">Iniciar</button></div></div>
 <p class="legend"><span>🟢 <b>Se puede</b></span><span>🟡 <b>Solo con cuidado</b> (anonimizada, resumida o autorizada)</span><span>🔴 <b>Nunca</b> en estas cuentas</span></p>
 <div class="board" id="board"></div>
-<div class="foot"><button class="pri" id="copy">Copiar resultado para el chat</button><button id="dl">Descargar .txt</button><button id="reset">Reiniciar</button><span class="count" id="count"></span></div>
+<div class="foot"><button class="pri" id="copy">Copiar resultado para el chat</button><button id="dl">Descargar PDF</button><button id="reset">Reiniciar</button><span class="count" id="count"></span></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios. Lo que escriben se queda en este navegador; no se envía a ningún lado.</small>
 </main>
@@ -59,8 +59,8 @@ C.forEach((txt,i)=>{const c=document.createElement("div");c.className="card";
 count();
 const text=()=>"Pareja: "+(st.eq||"(sin nombre)")+"\n"+C.map((t,i)=>(i+1)+". "+(st.s[i]?L[st.s[i]]:"⚪ Sin clasificar")+" · "+t+(st.w[i]?" · Por qué: "+st.w[i].trim():"")).join("\n");
 const msg=m=>{$("#msg").textContent=m;setTimeout(()=>$("#msg").textContent="",4000)};
-$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());msg("Copiado. Péguenlo en el chat de la reunión.")}catch(e){msg("No se pudo copiar; usen «Descargar .txt».")}};
-$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="tarjetas_"+(st.eq||"pareja").replace(/[^\wáéíóúñ-]+/gi,"_")+".txt";a.click()};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());msg("Copiado. Péguenlo en el chat de la reunión.")}catch(e){msg("No se pudo copiar; usen «Descargar PDF».")}};
+$("#dl").onclick=()=>{try{zoeitPDF("¿Se puede, con cuidado o nunca?","Tarjetas semáforo · Pareja: "+(st.eq||"sin nombre"),C.map((x,i)=>({h:"Tarjeta "+(i+1)+" · "+x,tags:[{c:st.s[i]||"no",t:st.s[i]?L[st.s[i]].replace(/^\S+ /,""):"Sin clasificar"}],why:(st.w[i]||"").trim()})),"Tarjetas_semaforo_"+(st.eq||"pareja").replace(/[^\wáéíóúñ-]+/gi,"_")+".pdf");msg("PDF descargado.")}catch(e){msg("No se pudo crear el PDF; usen «Copiar».")}};
 $("#reset").onclick=()=>{if(st.s.some(Boolean)||st.w.some(Boolean)){st.s=C.map(()=>"");st.w=C.map(()=>"");save();location.reload()}};
 let left=480,iv=null;const tb=$("#timer b"),tg=$("#tgo");
 const show=()=>{tb.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")};
@@ -68,4 +68,5 @@ tg.onclick=()=>{if(iv){clearInterval(iv);iv=null;tg.textContent="Seguir";return}
  if(left<=0){left=480;$("#timer").classList.remove("done")}tg.textContent="Pausar";
  iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);iv=null;tg.textContent="Reiniciar";$("#timer").classList.add("done")}},1000)};
 })();
-</script></body></html>
+</script><script src="jspdf.umd.min.js"></script><script src="zoeit-pdf.js"></script>
+</body></html>
