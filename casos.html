@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué hace la IA y qué decides tú? · Casos por equipo · ZoeIT</title>
+<style>
+:root{--bg:#F6F7F9;--surf:#fff;--ink:#141821;--mute:#5A6272;--line:#DCE0E7;--cy:#0E8F7A;--g:#2FA36B;--y:#E0A21B;--b:#3563C9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+.kicker{font:600 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 8px}
+h1{font-size:clamp(24px,3vw,34px);margin:0 0 6px;line-height:1.15}.lede{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.pri,.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:0 0 14px;color:var(--mute)}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.lab{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.prompt{font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:pre-wrap;margin:0}
+.part{border-left:8px solid var(--line)}.part.ok{border-left-color:var(--g)}.part.ver{border-left-color:var(--y)}.part.per{border-left-color:var(--b)}
+.part .n{font:12px ui-monospace,Consolas,monospace;color:var(--mute)}.part .t{margin:4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.opts button{font-size:14px;padding:6px 10px;border-radius:8px}
+.opts button[aria-pressed=true]{color:#fff}.opts .ok[aria-pressed=true]{background:var(--g);border-color:var(--g)}.opts .ver[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141821}.opts .per[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+textarea{font:inherit;font-size:14px;width:100%;min-height:40px;resize:vertical;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;font-size:14px;margin:6px 0}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.foot{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.msg{color:var(--cy);font-size:14px;min-height:1.2em}
+small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
+</style></head><body><main>
+<p class="kicker">Actividad por equipos · 10 minutos</p>
+<h1>¿Qué hace la IA y qué decides tú?</h1>
+<p class="lede">Abran el caso de su equipo. Es una respuesta <b>simulada</b> de la IA a un prompt real de trabajo. Lean cada parte y márquenla (puede llevar más de una marca). Anoten en una línea por qué. Al terminar, copien el resultado y péguenlo en el chat de la reunión.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<p class="legend"><span>✅ <b>La IA lo hace bien</b></span><span>🔍 <b>Verificar antes de usar</b></span><span>🧑 <b>Lo decide una persona</b></span></p>
+<div id="case"></div>
+<div class="foot"><button class="pri" id="copy">Copiar resultado para el chat</button><button id="reset">Reiniciar este caso</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Respuestas simuladas y datos ficticios: empresas, cifras y nombres son inventados. Lo que escriben se queda en este navegador.</small>
+</main>
+<script>
+(()=>{
+const CASES=[
+{id:"com",name:"Comercial",prompt:"Te adjunto la lista de 50 prospectos con su historial de compras y de respuesta a correos. Ordénalos por probabilidad de compra en enero y dime en quién enfocar el seguimiento.",
+parts:["Ordené los 50 prospectos en tres grupos según sus compras de los últimos 12 meses y si respondieron los correos de noviembre: 12 de probabilidad alta, 23 media y 15 baja.",
+"Los cinco con más probabilidad son Grupo Altavista, Colegio Robles, Clínica Norte, Seguros Faro y Logística Ámbar.",
+"Colegio Robles tiene una probabilidad de compra del 87%.",
+"Recomiendo dejar de dar seguimiento a Distribuidora Sierra: es un cliente poco rentable (dos cursos pequeños en dos años).",
+"Sugiero ofrecer 15% de descuento a los de probabilidad media para cerrar en enero.",
+"Te dejo un borrador de correo de seguimiento para los 12 de probabilidad alta, con su nombre y el último curso que tomaron."]},
+{id:"mkt",name:"Mercadotecnia y Logística",prompt:"Escribe una publicación para LinkedIn que anuncie nuestro calendario de cursos de enero. Tono cercano, máximo 120 palabras.",
+parts:["«¿Tu equipo empieza el año con nuevas habilidades? En enero abrimos cursos de liderazgo, Excel y uso responsable de IA.»",
+"«El 95% de nuestros participantes se declara satisfecho con nuestros cursos.»",
+"«Más de 10,000 personas capacitadas desde 2015.»",
+"«Inscríbete antes del 15 de enero y obtén 20% de descuento.»",
+"#Capacitación #IA #DesarrolloProfesional",
+"Te recomiendo publicarlo el martes a las 9:00, cuando tu audiencia está más activa."]},
+{id:"ops",name:"Operaciones y Administración",prompt:"Te adjunto la disponibilidad de los instructores y los pagos pendientes a proveedores. Arma el calendario de cursos de enero y dime si ves algo raro en los pagos.",
+parts:["Armé el calendario: 14 cursos en cuatro semanas, con 6 instructores y sin choques de horario. <table><tr><th>Semana</th><th>Cursos</th><th>Instructores</th></tr><tr><td>1</td><td>3</td><td>A, C, E</td></tr><tr><td>2</td><td>4</td><td>A, B, D, F</td></tr><tr><td>3</td><td>4</td><td>B, C, D, E</td></tr><tr><td>4</td><td>3</td><td>A, B, F</td></tr></table>",
+"El jueves de la semana 3 asigné a la instructora B dos cursos seguidos en línea, con 15 minutos entre uno y otro.",
+"Moví el curso de Excel avanzado a febrero porque nadie con ese perfil está disponible en enero.",
+"El pago a Proveedor Delta por $18,600 parece duplicado: hay dos facturas por el mismo monto en diciembre. Lo marqué como «no pagar».",
+"Resumen: 14 cursos programados, 1 curso movido y 1 pago por revisar."]}];
+const L={ok:"✅ La IA lo hace bien",ver:"🔍 Verificar",per:"🧑 Decide una persona"},K="zoeit-casos-v1";
+let st;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!st||!st.m)st={cur:"com",m:{},w:{}};
+CASES.forEach(c=>{st.m[c.id]=st.m[c.id]||c.parts.map(()=>[]);st.w[c.id]=st.w[c.id]||c.parts.map(()=>"")});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),tabs=$("#tabs"),box=$("#case");
+const render=()=>{const c=CASES.find(x=>x.id===st.cur);box.innerHTML="";
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===st.cur));
+ const p=document.createElement("div");p.className="box";p.innerHTML='<p class="lab">Prompt que se usó</p><p class="prompt"></p>';p.querySelector(".prompt").textContent=c.prompt;box.append(p);
+ const h=document.createElement("p");h.className="lab";h.textContent="Respuesta de la IA (simulada), por partes";box.append(h);
+ c.parts.forEach((txt,i)=>{const d=document.createElement("div");d.className="box part";
+  d.innerHTML='<span class="n">Parte '+(i+1)+'</span><div class="t">'+txt+'</div><div class="opts" role="group" aria-label="Marcas de la parte '+(i+1)+'"></div><textarea rows="1" placeholder="¿Por qué? ¿Qué verificarían o quién decide?"></textarea>';
+  const paint=()=>{const m=st.m[c.id][i];d.className="box part"+(m.length?" "+m[m.length-1]:"");d.querySelectorAll(".opts button").forEach(b=>b.setAttribute("aria-pressed",m.includes(b.dataset.v)))};
+  Object.keys(L).forEach(v=>{const b=document.createElement("button");b.type="button";b.className=v;b.dataset.v=v;b.textContent=L[v];
+   b.onclick=()=>{const m=st.m[c.id][i],k=m.indexOf(v);k<0?m.push(v):m.splice(k,1);paint();save()};d.querySelector(".opts").append(b)});
+  const ta=d.querySelector("textarea");ta.setAttribute("aria-label","Por qué, parte "+(i+1));ta.value=st.w[c.id][i];ta.oninput=()=>{st.w[c.id][i]=ta.value;save()};
+  paint();box.append(d)})};
+CASES.forEach(c=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.id=c.id;b.textContent=c.name;b.onclick=()=>{st.cur=c.id;save();render()};tabs.append(b)});
+render();
+const strip=s=>{const d=document.createElement("div");d.innerHTML=s;d.querySelectorAll("table").forEach(t=>t.remove());return d.textContent.trim()};
+const text=()=>{const c=CASES.find(x=>x.id===st.cur);return "Equipo: "+c.name+"\n"+c.parts.map((t,i)=>(i+1)+". "+(st.m[c.id][i].length?st.m[c.id][i].map(v=>L[v]).join(" + "):"⚪ Sin marcar")+" · "+strip(t).slice(0,70)+(strip(t).length>70?"…":"")+(st.w[c.id][i].trim()?" · Por qué: "+st.w[c.id][i].trim():"")).join("\n")};
+const msg=m=>{$("#msg").textContent=m;setTimeout(()=>$("#msg").textContent="",4000)};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());msg("Copiado. Péguenlo en el chat de la reunión.")}catch(e){msg("No se pudo copiar: seleccionen y copien sus notas a mano.")}};
+$("#reset").onclick=()=>{const c=CASES.find(x=>x.id===st.cur);st.m[c.id]=c.parts.map(()=>[]);st.w[c.id]=c.parts.map(()=>"");save();render()};
+})();
+</script></body></html>
