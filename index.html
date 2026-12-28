@@ -117,6 +117,8 @@ pre.prompt{white-space:pre-wrap;font:15px/1.55 "Atkinson Hyperlegible",sans-seri
 .mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .mm .ex{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
 @media (max-width:820px){.mm{grid-template-columns:minmax(0,1fr)}}
+table.cap{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}table.cap th,table.cap td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}table.cap th{background:var(--navy);color:#fff}table.cap td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+@media (max-width:820px){table.cap{font-size:14px}table.cap td,table.cap th{padding:7px}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .saved{font-size:15px;color:var(--mute)}
 
@@ -345,6 +347,18 @@ Recomienda un cambio solo si resuelve una necesidad clara. Todavía no diseñes 
    <div class="card"><h3>Antes de conectar una, pregúntate</h3><ul class="dots"><li>¿A qué información puede acceder?</li><li>¿Qué puede crear, cambiar o enviar?</li><li>¿Qué requiere confirmación o aprobación de una persona?</li><li>¿Cómo voy a revisar lo que trae y cualquier acción que proponga?</li></ul></div>
    <div class="card soft"><h3>Úsalas por etapas</h3><p>1) Trae el contexto relevante. 2) Revisa lo que encontró. 3) Prepara un borrador o una acción propuesta. 4) Revísalo antes de que cambie algo importante.</p><p class="note" style="margin-top:8px">En ZoeIT: tu cuenta es individual, sin administración central. No conectes correo, unidades o calendarios con información de ZoeIT sin autorización de la dirección.</p></div>
   </div>
+  <h3 style="margin-top:22px">Elige la capacidad adecuada</h3>
+  <p>Repasa qué formato tiene la información de cada paso de tu flujo y elige la opción más sencilla que sirva.</p>
+  <div style="overflow-x:auto"><table class="cap">
+   <thead><tr><th>Formato</th><th>Qué puede hacer</th><th>Fuentes típicas</th></tr></thead>
+   <tbody>
+    <tr><td>Datos</td><td>Analizar archivos y hojas de cálculo, CSV, tendencias, comparar y resumir</td><td>Hojas de Excel, archivos CSV</td></tr>
+    <tr><td>Texto</td><td>Redactar, resumir, reescribir, razonar, planear flujos, dar formato estructurado, revisar documentos, comparar, traducir</td><td>Documentos de Word, PDF, informes, notas de reunión, políticas</td></tr>
+    <tr><td>Voz</td><td>Conversar, dictar, pensar en voz alta, preparar reuniones, practicar explicaciones, pasar lo dicho a notas ordenadas</td><td>Grabaciones y notas de voz</td></tr>
+    <tr><td>Imagen</td><td>Analizar capturas, interpretar gráficas, extraer texto de una imagen, comparar visuales, explicar diagramas, revisar diseños</td><td>Capturas, fotos de documentos, diagramas</td></tr>
+    <tr><td>Video</td><td>Entender un video, identificar momentos clave, revisar una presentación, resumir lo que se ve y se dice</td><td>Grabaciones de reuniones o presentaciones</td></tr>
+   </tbody></table></div>
+  <p class="note" style="margin-top:8px">Las conexiones con otras aplicaciones (unidades, calendarios, mensajería) dependen de tu cuenta y de lo que autorice la dirección. En tu plan, anota en «Contexto» qué capacidad usa cada paso y por qué.</p>
 
  </div></div>
  <div class="band"><div class="wrap two">
