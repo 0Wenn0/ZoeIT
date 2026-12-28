@@ -405,6 +405,63 @@ No recomiendes una capacidad a menos que resuelva una necesidad concreta. Todav�
   <div class="card warm" style="margin-top:16px"><h3>Para recordar</h3><ul class="dots"><li>Elige la opción más sencilla que resuelva el trabajo.</li><li>Usa las herramientas para apoyarte en información real, no para complicar el flujo.</li><li>Usa aplicaciones conectadas solo si está claro qué pueden ver y qué pueden hacer.</li><li>Revisa los resultados antes de usarlos.</li></ul></div>
 
  </div></div>
+ <div class="band warm"><div class="wrap">
+  <p class="kicker">Paso 4</p><h2>Agrega puntos de revisión y arma tu flujo</h2>
+  <p>Un punto de revisión es un momento para hacer una pausa y revisar el trabajo antes de avanzar. Va a lo largo de todo el flujo, no solo al final. Usa estas tres revisiones:</p>
+  <div class="faq">
+   <details open><summary>Revisión 1 · Hechos</summary><p>¿Son correctos los números, nombres, fechas, fuentes o supuestos? Si algo está mal o no tiene sustento, reemplázalo con información de una fuente confiable.</p></details>
+   <details><summary>Revisión 2 · Lógica</summary><p>¿Tienen sentido los «porque» y los «por lo tanto»? Si el razonamiento no se sostiene, pídele a ChatGPT que explique su lógica y que identifique qué hay que cambiar.</p></details>
+   <details><summary>Revisión 3 · Tono</summary><p>¿El resultado suena adecuado para quien lo recibe y para tu papel? Si el tono no funciona, nombra a tu público y pídele a ChatGPT que lo ajuste.</p></details>
+  </div>
+  <h3 style="margin-top:20px">Por ejemplo</h3>
+  <div style="overflow-x:auto"><table class="cap"><thead><tr><th>Cuándo</th><th>Qué preguntas</th></tr></thead><tbody>
+   <tr><td>Después de aclarar el objetivo</td><td>¿El objetivo es específico y realista?</td></tr>
+   <tr><td>Después de organizar la información</td><td>¿Está incluida la información correcta?</td></tr>
+   <tr><td>Después de redactar</td><td>¿El borrador le sirve a quien lo recibe y cumple el objetivo?</td></tr>
+   <tr><td>Antes de compartir</td><td>¿Es correcto, apropiado y está listo para usarse?</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:8px">Puedes pedirle a ChatGPT que te ayude a revisar, pero tú decides si el trabajo está listo.</p>
+
+  <h3 style="margin-top:24px">Actividad 1 · Arma tu flujo</h3>
+  <p>Ya tienes un objetivo, una decisión de razonamiento y una de capacidad. Sigue en la <b>misma conversación</b> y júntalo todo en un plan de trabajo:</p>
+  <pre class="prompt" id="b-prompt">Con todo lo que hemos desarrollado en esta conversación, convierte mi trabajo en un plan de flujo de trabajo breve.
+
+Empieza con:
+- Objetivo del flujo
+- Público
+- Decisión de razonamiento
+- Decisión de capacidad
+
+Después crea un flujo de tres a cinco pasos conectados con esta tabla:
+
+| Paso | Lo que yo proporciono | En qué ayuda ChatGPT | Resultado | Lo que yo reviso |
+
+Dale a cada paso un solo trabajo claro. Asegúrate de que el resultado de un paso sirva para el siguiente. Conserva las decisiones de razonamiento y de capacidad que ya tomamos, pero úsalas solo donde resuelvan una necesidad real. Usa solo el chat cuando no haga falta otra capacidad.
+
+Agrega una revisión humana donde importen los datos, las fuentes, la lógica, la información sensible, los permisos o una aprobación. No inventes detalles del proceso que falten. Marca como pregunta abierta todo lo que yo tenga que responder.
+
+Responde solo con el plan de flujo de trabajo completo.</pre>
+  <div class="row"><button class="btn" id="b-copy" type="button">Copiar instrucción</button><span class="saved" id="b-st" role="status"></span></div>
+  <p class="note">Pasa el resultado a «Mi plan», abajo. Las preguntas abiertas son tuyas: respóndelas tú, no dejes que la IA las suponga.</p>
+
+  <h3 style="margin-top:24px">Actividad 2 · Prueba un paso</h3>
+  <p>En la misma conversación, prueba un solo paso del plan con datos ficticios:</p>
+  <pre class="prompt" id="t-prompt">Elige un paso del plan de flujo de trabajo que acabamos de armar que sea útil, de bajo riesgo y fácil de revisar.
+
+Dime qué paso elegiste y pídeme solo la información de ejemplo, segura y aprobada, que necesitas para ejecutarlo.
+
+Cuando te la dé:
+
+1. Ejecuta solo el paso elegido. No continúes con los pasos siguientes ni hagas ninguna acción externa.
+2. Entrega el resultado con el formato definido en el plan.
+3. Señala lo que falte, sea incierto, sea un supuesto o no tenga sustento.
+4. Dime qué debo verificar yo.
+5. Recomienda una mejora concreta para este paso del plan.
+
+No actualices el plan hasta que yo revise el resultado y apruebe el cambio.</pre>
+  <div class="row"><button class="btn" id="t-copy" type="button">Copiar instrucción</button><span class="saved" id="t-st" role="status"></span></div>
+  <p class="note">Si la mejora te sirve, responde: <b>«Aplica ese cambio a este paso de mi plan de flujo de trabajo.»</b> Si no, dilo y explica por qué: la decisión es tuya.</p>
+ </div></div>
  <div class="band"><div class="wrap two">
   <div class="card">
    <h3>Mi plan</h3>
@@ -563,6 +620,8 @@ qrender();
 document.getElementById('q-check').addEventListener('click',()=>{let n=0;QZ.forEach(([,a],i)=>{const v=document.getElementById('qs'+i).value,row=document.getElementById('q'+i);row.classList.remove('ok','no');if(v==='')return;const ok=+v===a;if(ok)n++;row.classList.add(ok?'ok':'no')});qst.textContent=n+' de '+QZ.length+' correctas'+(n===QZ.length?'. ¡Muy bien!':'. Revisa las marcadas en naranja.')});
 document.getElementById('q-reset').addEventListener('click',qrender);
 document.getElementById('c-copy').addEventListener('click',async()=>{const s=document.getElementById('c-st');try{await navigator.clipboard.writeText(document.getElementById('c-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+document.getElementById('b-copy').addEventListener('click',async()=>{const s=document.getElementById('b-st');try{await navigator.clipboard.writeText(document.getElementById('b-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+document.getElementById('t-copy').addEventListener('click',async()=>{const s=document.getElementById('t-st');try{await navigator.clipboard.writeText(document.getElementById('t-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* paso 3: instrucción con archivo */
