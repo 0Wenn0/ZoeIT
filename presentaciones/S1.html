@@ -482,7 +482,7 @@ body.light .foot{color:#776F64}
  <p class="pq"><b>Para qué:</b> tener reglas del equipo, escritas por el equipo.</p>
  <p class="muted">En ZoeIT, cuando usamos IA, nosotros…</p>
  <div class="agree" id="agree"></div>
- <div class="row"><button class="prim" id="dl-agree">Descargar acuerdos</button><span class="muted">Acuerdos de trabajo provisionales · la dirección decide si los formaliza</span></div></div>
+ <div class="row"><button class="prim" id="dl-agree-pdf" type="button">Descargar acuerdos (PDF)</button><button id="dl-agree" type="button" style="font-size:.8em">.md</button><span class="muted">Acuerdos de trabajo provisionales · la dirección decide si los formaliza</span></div></div>
 </section>
 
 <section class="scene" data-title="Lo que te llevas" data-theme="light">
@@ -8174,4 +8174,13 @@ draw(0);
 const card=svg.closest('.rv');if(card)new MutationObserver(()=>{if(card.classList.contains('on'))draw(0)}).observe(card,{attributes:true,attributeFilter:['class']});
 })();</script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.cplink');if(!b)return;e.stopPropagation();navigator.clipboard.writeText(b.dataset.url).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar enlace',2000)})},true);</script>
+<script>(()=>{const B='https://0wenn0.github.io/ZoeIT/';let ready=null;
+const load=s=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.head.append(e)});
+const need=()=>ready||(ready=(window.jspdf?Promise.resolve():load(B+'jspdf.umd.min.js')).then(()=>window.zoeitPDF?0:load(B+'zoeit-pdf.js')));
+const btn=document.getElementById('dl-agree-pdf');if(!btn)return;
+btn.addEventListener('click',async e=>{e.stopPropagation();const lab=btn.textContent;btn.textContent='Generando…';
+ try{await need();const items=[...document.querySelectorAll('#agree > div')].map(d=>({h:d.querySelector('label').textContent,body:(d.querySelector('[contenteditable]').innerText||'').trim()||'(pendiente)'}));
+  zoeitPDF('Acuerdos de uso responsable de IA','Equipo ZoeIT · Sesión 1 · Acuerdos de trabajo provisionales; la dirección decide si los formaliza',[{h:'En ZoeIT, cuando usamos IA, nosotros…'}].concat(items),'Acuerdos_IA_ZoeIT_S1.pdf','Material de uso interno para ZoeIT · © Wendy Ramírez Burgos');btn.textContent='PDF descargado ✓'}
+ catch(err){btn.textContent='Sin conexión: se descarga .md';document.getElementById('dl-agree').click()}
+ setTimeout(()=>btn.textContent=lab,2500)},true)})();</script>
 </body></html>
