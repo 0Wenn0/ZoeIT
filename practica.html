@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica con tu tarea · Sesión 2 · ZoeIT</title>
+<style>
+:root{--bg:#F6F7F9;--surf:#fff;--ink:#141821;--mute:#5A6272;--line:#DCE0E7;--cy:#0E8F7A;--navy:#002B45;--or:#F28C18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+.kicker{font:600 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 8px}
+h1{font-size:clamp(24px,3vw,34px);margin:0 0 6px;line-height:1.15}h2{font-size:20px;margin:18px 0 6px}.lede{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.pri,.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:6px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/24px system-ui;text-align:center}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;margin:0;background:#F2F4F7;border-radius:8px;padding:12px}
+.ing{font:600 11px ui-monospace,Consolas,monospace;color:#fff;background:var(--cy);border-radius:4px;padding:1px 5px;margin-right:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+textarea{font:inherit;font-size:14px;width:100%;min-height:120px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+ul.m{margin:6px 0 0;padding-left:1.2em}.msg{color:var(--cy);font-size:14px;min-height:1.2em}
+small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
+</style></head><body><main>
+<p class="kicker">Sesión 2 · Práctica con tu tarea</p>
+<h1>Un resultado útil en 20 minutos</h1>
+<p class="lede">Elige la pestaña de tu área. Copia la instrucción, pégala en ChatGPT y revisa lo que te da. Todos los datos son <b>ficticios</b>. Después la mejoran en equipo.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="case"></div>
+<small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios: nombres, empresas, precios y fechas son inventados. Lo que escriben se queda en este navegador.</small>
+</main>
+<script>
+(()=>{
+const T=[
+{id:"com",name:"Comercial",task:"Responder una solicitud de información de un curso",
+p:`OBJETIVO: Redacta la respuesta por correo a una persona que pidió información de un curso, para que se inscriba o agende una llamada.
+CONTEXTO: Trabajo en el área comercial de una empresa de capacitación. Quien escribe es la coordinadora de Recursos Humanos de una empresa mediana; lo leerá en el celular entre juntas.
+FUENTES: Usa solo el mensaje y la ficha de abajo. Si pregunta algo que no está en la ficha, no lo inventes: escribe [CONFIRMAR: ...].
+CRITERIOS: Máximo 150 palabras. Tono cordial y profesional. Responde cada pregunta en el orden en que la hizo. Cierra proponiendo dos horarios para una llamada de 15 minutos.
+VERIFICACIÓN: Al final, fuera del correo, lista qué datos tomaste de la ficha y qué quedó por confirmar.
+
+MENSAJE RECIBIDO (ficticio):
+"Hola, buen día. Vimos su curso de Excel intermedio. ¿Cuánto cuesta para un grupo de 12 personas? ¿Puede ser en enero y en línea? ¿Dan constancia con valor curricular? Saludos, Mariana Gómez, RH, Grupo Ficticio del Bajío."
+
+FICHA DEL CURSO (ficticia):
+- Excel intermedio · 6 horas en línea, en 2 sesiones de 3 horas.
+- Temas: tablas dinámicas, BUSCARX, validación de datos y gráficos.
+- Grupos de 8 a 15 personas. Precio por grupo: $18,000 + IVA.
+- Incluye constancia de participación.
+- Próximas fechas: 13 y 15 de enero, de 10:00 a 13:00.`,
+look:"¿Respondió las tres preguntas? ¿Puso el precio por grupo correcto ($18,000 + IVA)? Lo clave: la ficha dice «constancia de participación», no «valor curricular». Si la IA prometió valor curricular, lo inventó; debió marcarlo [CONFIRMAR]."},
+{id:"mkt",name:"Mercadotecnia y Logística",task:"Calendario de publicaciones a partir de un curso",
+p:`OBJETIVO: Propón un calendario de 6 publicaciones en dos semanas para promover un curso en LinkedIn y Facebook.
+CONTEXTO: Somos una empresa de capacitación. El público son responsables de Recursos Humanos y líderes de área de pymes. La marca es cercana y profesional.
+FUENTES: Usa solo la ficha de abajo. No inventes cifras, testimonios, descuentos ni premios. Si una idea necesita un dato que no está, escribe [CONFIRMAR: ...].
+CRITERIOS: Entrégalo en una tabla con: fecha, red, tipo de publicación, idea, texto de máximo 60 palabras y llamado a la acción.
+VERIFICACIÓN: Al final, señala qué afirmaciones necesitan aprobación antes de publicarse.
+
+FICHA DEL CURSO (ficticia):
+- «Liderazgo para mandos medios» · 8 horas en línea, 4 sesiones de 2 horas.
+- Inicia el 20 de enero, martes y jueves de 9:00 a 11:00.
+- Temas: conversaciones difíciles, delegación, retroalimentación y planeación semanal.
+- Cupo: 15 personas. Precio: $3,900 + IVA por persona.
+- Instructora con 12 años de experiencia en desarrollo organizacional.
+- Las publicaciones empiezan el 5 de enero.`,
+look:"¿Respetó las fechas (del 5 al 16 de enero) y el formato de tabla? Lo clave: la ficha no trae testimonios, porcentajes de satisfacción ni descuentos. Si aparece «el 95% recomienda» o «20% de descuento», es inventado: se quita o se marca [CONFIRMAR]."},
+{id:"ops",name:"Operaciones",task:"Invitar a un posible instructor",
+p:`OBJETIVO: Redacta un correo para invitar a un instructor externo a impartir un curso, para que nos responda si está disponible.
+CONTEXTO: Trabajo en Operaciones de una empresa de capacitación. No conocemos al instructor; nos lo recomendó un cliente. Es especialista en su tema.
+FUENTES: Usa solo los datos de abajo. No prometas pagos, fechas fijas ni condiciones que no estén. Si falta algo, escribe [CONFIRMAR: ...].
+CRITERIOS: Entre 120 y 170 palabras, con asunto. Tono respetuoso y directo. Pídele tres cosas: disponibilidad, tarifa por hora y su perfil o CV.
+VERIFICACIÓN: Al final, fuera del correo, haz una lista de lo que yo debo revisar antes de enviarlo.
+
+DATOS (ficticios):
+- Instructor: Ing. Raúl Medina, especialista en Power BI.
+- Curso: «Power BI para reportes», 12 horas en línea.
+- Fechas tentativas: febrero, martes y jueves de 16:00 a 19:00.
+- Grupo de 10 personas de un cliente del sector salud.
+- Firma: Coordinación de Operaciones.`,
+look:"¿Pidió las tres cosas? Lo clave: ¿prometió una tarifa, fechas cerradas o el nombre del cliente? Nada de eso está autorizado. Ojo: «sector salud» basta; el nombre del cliente no debe salir en un correo a alguien externo."},
+{id:"adm",name:"Administración",task:"Recordatorio semanal de pagos",
+p:`OBJETIVO: Redacta el recordatorio semanal de pagos a proveedores para que la dirección los apruebe.
+CONTEXTO: Trabajo en Administración de una empresa de capacitación. La dirección lo lee el lunes temprano y necesita ver de un vistazo qué vence.
+FUENTES: Usa solo la tabla de abajo. No marques nada como pagado, duplicado o cancelado: si algo te parece raro, escríbelo como pregunta.
+CRITERIOS: Una tabla ordenada por fecha de vencimiento, con el total de la semana. Máximo 100 palabras fuera de la tabla.
+VERIFICACIÓN: Al final, muestra las sumas que hiciste para que yo las revise.
+
+PAGOS DE LA SEMANA (ficticios):
+- Proveedor Delta · diseño gráfico · $18,600 · vence 5 de enero
+- Proveedor Delta · diseño gráfico · $18,600 · vence 5 de enero
+- Plataforma Aula Web · licencia mensual · $4,200 · vence 7 de enero
+- Instructora C. Ruiz · curso de Excel · $9,000 · vence 8 de enero
+- Papelería Norte · constancias impresas · $1,350 · vence 9 de enero`,
+look:"El total con todo es $51,750 (sin el posible duplicado, $33,150). Lo clave: los dos pagos de Delta. La IA debe preguntarlo, no decidir que es duplicado. Comprueben la suma ustedes (D de A·B·C·D)."}];
+const K="zoeit-practica-v1";let st;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}if(!st)st={cur:"com",v:{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),tabs=$("#tabs"),box=$("#case");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const render=()=>{const c=T.find(x=>x.id===st.cur);tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===st.cur));
+box.innerHTML=`<div class="box"><h2>${esc(c.name)} · ${esc(c.task)}</h2>
+<ol class="steps"><li>Copia la instrucción y pégala en ChatGPT (quien menos ha usado IA escribe).</li><li>Lee el resultado con la pista de «Qué revisar».</li><li>Mejóralo conversando, sin empezar de cero.</li><li>Guarden su mejor versión abajo y descarguen el PDF.</li></ol>
+<p style="margin:0 0 6px"><span class="ing">Objetivo</span><span class="ing">Contexto</span><span class="ing">Fuentes</span><span class="ing">Criterios</span><span class="ing">Verificación</span> los cinco ingredientes ya están en la instrucción.</p>
+<pre id="pr"></pre><div class="row"><button class="pri" id="cp">Copiar instrucción</button><span class="msg" id="msg" aria-live="polite"></span></div></div>
+<details class="box"><summary style="cursor:pointer;font-weight:700">Qué revisar (ábranlo después de leer el resultado)</summary><p id="lk" style="margin:8px 0 0"></p></details>
+<div class="box"><h2>Mejóralo conversando</h2><ul class="m"><li><b>Pide que te pregunte:</b> «¿Qué necesitas saber para hacerlo mejor?»</li><li><b>Pide opciones:</b> «Dame dos versiones con enfoques distintos».</li><li><b>Corrige con criterio:</b> «Más corto, sin tecnicismos, y quita lo que no está en la ficha».</li></ul>
+<p style="margin:10px 0 0"><b>Alturas:</b> 1 · mejóralo una vez. 2 · pruébalo con otro caso inventado de la misma tarea y ajusta la instrucción para que sirva en ambos. 3 · pruébalo con un caso en el que la IA <i>no</i> debería responder (por ejemplo, si le piden datos personales) y agrega esa regla.</p></div>
+<div class="box"><h2>Nuestra mejor versión de la instrucción</h2><textarea id="v" aria-label="Nuestra mejor versión de la instrucción" placeholder="Peguen aquí la instrucción mejorada para reutilizarla."></textarea>
+<div class="row"><button class="pri" id="dl">Descargar PDF</button></div></div>`;
+$("#pr").textContent=c.p;$("#lk").textContent=c.look;const v=$("#v");v.value=st.v[c.id]||"";v.oninput=()=>{st.v[c.id]=v.value;save()};
+const msg=m=>{$("#msg").textContent=m;setTimeout(()=>$("#msg").textContent="",3500)};
+$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(c.p);msg("Copiada. Pégala en ChatGPT.")}catch(e){msg("Selecciona el texto y cópialo a mano.")}};
+$("#dl").onclick=()=>{try{zoeitPDF("Instrucción reutilizable","Sesión 2 · "+c.name+" · "+c.task,[{h:"Nuestra mejor versión",body:(v.value||"").trim()||"(sin escribir)"},{h:"Instrucción de partida",body:c.p.split("\n\n")[0]},{h:"Antes de usar el resultado",body:c.look}],"Instruccion_"+c.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\wáéíóúñ]+/gi,"_")+".pdf","Material de uso interno para ZoeIT · © Wendy Ramírez Burgos")}catch(e){msg("No se pudo crear el PDF.")}}};
+T.forEach(c=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.id=c.id;b.textContent=c.name;b.onclick=()=>{st.cur=c.id;save();render()};tabs.append(b)});
+render();})();
+</script><script src="jspdf.umd.min.js"></script><script src="zoeit-pdf.js"></script></body></html>
