@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjetero · ¿Se puede, con cuidado o nunca? · ZoeIT</title>
+<style>
+:root{--bg:#F6F7F9;--surf:#fff;--ink:#141821;--mute:#5A6272;--line:#DCE0E7;--g:#2FA36B;--y:#E0A21B;--r:#D2453D;--cy:#0E8F7A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+.kicker{font:600 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 8px}
+h1{font-size:clamp(24px,3vw,36px);margin:0 0 6px;line-height:1.15}
+.lede{color:var(--mute);margin:0 0 16px;max-width:75ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{font-size:14px;color:var(--mute)}
+input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:220px}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,.card:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 14px}
+.timer{margin-left:auto;display:flex;align-items:center;gap:10px}.timer b{font:700 26px/1 ui-monospace,Consolas,monospace;min-width:4ch}.timer.done b{color:var(--r)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-left:10px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.g{border-left-color:var(--g)}.card.y{border-left-color:var(--y)}.card.r{border-left-color:var(--r)}
+.n{font:12px ui-monospace,Consolas,monospace;color:var(--mute)}.t{font-weight:600}
+.opts{display:flex;gap:6px}.opts button{flex:1;padding:6px 4px;font-size:14px;border-radius:8px}
+.opts button[aria-pressed=true]{color:#fff}.opts .og[aria-pressed=true]{background:var(--g);border-color:var(--g)}.opts .oy[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141821}.opts .or[aria-pressed=true]{background:var(--r);border-color:var(--r)}
+textarea{font:inherit;font-size:14px;width:100%;min-height:48px;resize:vertical;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.count{color:var(--mute);font-size:14px}
+.msg{color:var(--cy);font-size:14px;min-height:1.2em}
+small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
+</style></head><body><main>
+<p class="kicker">Actividad en parejas · 8 minutos</p>
+<h1>¿Se puede, con cuidado o nunca?</h1>
+<p class="lede">Clasifiquen cada tarjeta y anoten por qué en una línea. Comparte pantalla y escribe quien menos ha usado IA; la otra persona guía con palabras. Al terminar, copien el resultado y péguenlo en el chat de la reunión.</p>
+<div class="bar"><label for="eq">Pareja:</label><input id="eq" type="text" placeholder="Sus nombres o «Pareja 1»">
+<div class="timer" id="timer"><b role="timer">8:00</b><button type="button" id="tgo">Iniciar</button></div></div>
+<p class="legend"><span>🟢 <b>Se puede</b></span><span>🟡 <b>Solo con cuidado</b> (anonimizada, resumida o autorizada)</span><span>🔴 <b>Nunca</b> en estas cuentas</span></p>
+<div class="board" id="board"></div>
+<div class="foot"><button class="pri" id="copy">Copiar resultado para el chat</button><button id="dl">Descargar .txt</button><button id="reset">Reiniciar</button><span class="count" id="count"></span></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios. Lo que escriben se queda en este navegador; no se envía a ningún lado.</small>
+</main>
+<script>
+(()=>{
+const C=["Lista de asistentes a un curso con nombre, empresa y correo","Propuesta comercial con precios para un cliente con nombre","Texto de una publicación que ya está en las redes de la empresa","Datos de nómina o salarios del personal","Un procedimiento interno general (cómo se agenda un curso)","Un mensaje de cliente con nombres quitados y datos cambiados","Contraseñas o accesos a plataformas","Notas de una reunión de dirección sobre planes de crecimiento","El temario de un curso propio de ZoeIT","Información pública del sitio web de un cliente","El CV de una persona candidata","Una factura de un proveedor"];
+const L={g:"🟢 Se puede",y:"🟡 Con cuidado",r:"🔴 Nunca"},K="zoeit-tarjetero-v1";
+let st;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!st||!Array.isArray(st.s))st={eq:"",s:C.map(()=>""),w:C.map(()=>"")};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),board=$("#board"),eq=$("#eq");eq.value=st.eq;eq.oninput=()=>{st.eq=eq.value;save()};
+const count=()=>{$("#count").textContent=st.s.filter(Boolean).length+" de "+C.length+" clasificadas"};
+C.forEach((txt,i)=>{const c=document.createElement("div");c.className="card";
+ c.innerHTML='<span class="n"></span><span class="t"></span><div class="opts" role="group"></div><textarea rows="2" placeholder="¿Por qué?"></textarea>';
+ c.querySelector(".n").textContent="Tarjeta "+(i+1);c.querySelector(".t").textContent=txt;
+ c.querySelector(".opts").setAttribute("aria-label","Clasificación de la tarjeta "+(i+1));
+ const paint=()=>{c.className="card"+(st.s[i]?" "+st.s[i]:"");c.querySelectorAll(".opts button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.s[i]))};
+ ["g","y","r"].forEach(v=>{const b=document.createElement("button");b.type="button";b.className="o"+v;b.dataset.v=v;b.textContent=L[v];
+  b.onclick=()=>{st.s[i]=st.s[i]===v?"":v;paint();count();save()};c.querySelector(".opts").append(b)});
+ const ta=c.querySelector("textarea");ta.setAttribute("aria-label","Por qué, tarjeta "+(i+1));ta.value=st.w[i]||"";ta.oninput=()=>{st.w[i]=ta.value;save()};
+ paint();board.append(c)});
+count();
+const text=()=>"Pareja: "+(st.eq||"(sin nombre)")+"\n"+C.map((t,i)=>(i+1)+". "+(st.s[i]?L[st.s[i]]:"⚪ Sin clasificar")+" · "+t+(st.w[i]?" · Por qué: "+st.w[i].trim():"")).join("\n");
+const msg=m=>{$("#msg").textContent=m;setTimeout(()=>$("#msg").textContent="",4000)};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());msg("Copiado. Péguenlo en el chat de la reunión.")}catch(e){msg("No se pudo copiar; usen «Descargar .txt».")}};
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="tarjetas_"+(st.eq||"pareja").replace(/[^\wáéíóúñ-]+/gi,"_")+".txt";a.click()};
+$("#reset").onclick=()=>{if(st.s.some(Boolean)||st.w.some(Boolean)){st.s=C.map(()=>"");st.w=C.map(()=>"");save();location.reload()}};
+let left=480,iv=null;const tb=$("#timer b"),tg=$("#tgo");
+const show=()=>{tb.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")};
+tg.onclick=()=>{if(iv){clearInterval(iv);iv=null;tg.textContent="Seguir";return}
+ if(left<=0){left=480;$("#timer").classList.remove("done")}tg.textContent="Pausar";
+ iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);iv=null;tg.textContent="Reiniciar";$("#timer").classList.add("done")}},1000)};
+})();
+</script></body></html>
