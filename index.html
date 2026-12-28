@@ -102,6 +102,15 @@ pre.prompt{white-space:pre-wrap;font:15px/1.55 "Atkinson Hyperlegible",sans-seri
 .steps5 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .steps5 b{display:block;color:var(--navy)}
 @media (max-width:820px){.steps5{grid-template-columns:minmax(0,1fr)}}
+.flip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.flip button{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:18px;min-height:150px}
+.flip button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.flip b{display:block;color:var(--navy);font-size:19px;margin-bottom:6px}
+.flip span{display:block}.flip .hint{font-size:14px;color:var(--mute);margin-top:8px}
+.quiz{display:grid;gap:10px;margin-top:12px}
+.quiz .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.quiz .q.ok{border-color:#0E8F7A;background:#E8F5F1}.quiz .q.no{border-color:#C7741A;background:#FFF3E5}
+@media (max-width:820px){.flip,.quiz .q{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .saved{font-size:15px;color:var(--mute)}
 
@@ -233,12 +242,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="row"><button class="btn" id="w-copy" type="button" disabled>Copiar instrucción</button><span class="saved" id="w-st" role="status">Elige las tres opciones para preparar tu instrucción.</span></div>
   <p class="note">Elige o ajusta una de las dos versiones y guárdala abajo como el objetivo de tu plan. Antes de seguir, revisa: ¿es un flujo que de verdad puedo practicar?, ¿el resultado es tan claro que sabré si el flujo ayuda?</p>
  </div></div>
+
+ <div class="band warm"><div class="wrap">
+  <p class="kicker">Paso 2</p><h2>¿Cuánto razonamiento necesita cada paso?</h2>
+  <p>Algunos pasos de tu flujo son rápidos, como reescribir una línea o dar formato a una actualización breve. Otros piden más cuidado. La meta no es usar siempre la opción más potente, sino la más sencilla que te dé un trabajo útil, con fuentes y fácil de revisar.</p>
+  <div class="steps5">
+   <div><b>Planear</b>Dividir un objetivo en fases, ordenarlas y ver qué depende de qué.</div>
+   <div><b>Restricciones</b>Cuidar varios requisitos a la vez: público, tiempo, formato, políticas o información disponible.</div>
+   <div><b>Comparar</b>Contrastar opciones contra criterios, en lugar de hacer una lista genérica.</div>
+   <div><b>Ventajas y desventajas</b>Hacer visibles los supuestos, la incertidumbre y las prioridades que compiten.</div>
+   <div><b>Revisar</b>Contrastar un borrador, plan o análisis con el objetivo y los criterios que definiste.</div>
+  </div>
+  <p style="margin-top:16px"><b>Compara dos tareas.</b> Toca cada tarjeta para ver por qué.</p>
+  <div class="flip">
+   <button type="button" data-a="Tarea rápida" data-b="«Reescribe este párrafo, que ya está aprobado, con un tono más claro.» El contenido ya está decidido y es fácil revisar si quedó bien: basta el modelo y el esfuerzo predeterminados." aria-live="polite"><b>Tarea rápida</b><span>«Reescribe este párrafo aprobado con un tono más claro.»</span><span class="hint">Toca para ver por qué</span></button>
+   <button type="button" data-a="Tarea que puede necesitar más razonamiento" data-b="«Compara tres opciones de calendario para un curso según inscripciones esperadas, riesgo y disponibilidad de instructores. Recomienda una, explica las ventajas y desventajas, y dime qué debo verificar.» Hay criterios, varias rutas y una recomendación que alguien va a revisar: aquí sí conviene más razonamiento." aria-live="polite"><b>Tarea que puede necesitar más razonamiento</b><span>«Compara tres opciones de calendario para un curso y recomienda una.»</span><span class="hint">Toca para ver por qué</span></button>
+  </div>
+  <div class="two" style="margin-top:18px">
+   <div class="card"><h3>Dos decisiones distintas</h3><ul class="dots">
+    <li><b>Modelo:</b> cuál usa ChatGPT. Empieza con el que viene por defecto y cámbialo solo si puedes decir qué capacidad concreta necesitas.</li>
+    <li><b>Esfuerzo de razonamiento:</b> cuánto piensa antes de responder. Menos para lo claro, repetitivo, de bajo riesgo y fácil de verificar; más para planear, comparar, manejar restricciones o revisar.</li></ul>
+    <p class="note">Los nombres y las opciones cambian según la cuenta y las actualizaciones. Cambia una sola cosa a la vez cuando compares resultados.</p></div>
+   <div class="card soft"><h3>Lo que no se arregla con más razonamiento</h3><p>Un objetivo poco claro, contexto que falta, fuentes débiles o criterios de revisión vagos. Primero mejora la instrucción; después, si hace falta, sube el esfuerzo.</p></div>
+  </div>
+  <h3 style="margin-top:22px">Actividad: ¿cuál es el mejor primer paso?</h3>
+  <p class="note">Para cada situación, elige la mejor primera decisión.</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="row"><button class="btn" id="q-check" type="button">Revisar mis respuestas</button><button class="btn ghost" id="q-reset" type="button">Empezar de nuevo</button><span class="saved" id="q-st" role="status"></span></div>
+  <p class="note">En tu plan: anota en «Pasos» cuáles son rápidos y cuáles necesitan más razonamiento.</p>
+ </div></div>
  <div class="band"><div class="wrap two">
   <div class="card">
    <h3>Mi plan</h3>
    <label class="f" for="p-obj">1 · Objetivo</label><textarea id="p-obj"></textarea>
    <label class="f" for="p-ctx">2 · Contexto: información, fuentes, ejemplos y límites</label><textarea id="p-ctx"></textarea>
-   <label class="f" for="p-pasos">3 · Pasos (y en cuáles ayuda la IA)</label><textarea id="p-pasos"></textarea>
+   <label class="f" for="p-pasos">3 · Pasos: en cuáles ayuda la IA y cuáles necesitan más razonamiento</label><textarea id="p-pasos"></textarea>
   </div>
   <div class="card">
    <label class="f" for="p-rev" style="margin-top:0">4 · Puntos de revisión: qué verifica o decide una persona</label><textarea id="p-rev"></textarea>
@@ -380,6 +418,16 @@ document.querySelectorAll('#crit input').forEach(c=>{c.checked=ls.get(c.id)==='1
 const P=['p-obj','p-ctx','p-pasos','p-rev','p-res'],pst=document.getElementById('p-st');let tp;
 P.forEach(id=>{const el=document.getElementById(id);const v=ls.get('zoeit-site-'+id);if(v!==null)el.value=v;
  el.addEventListener('input',()=>{const ok=ls.set('zoeit-site-'+id,el.value);clearTimeout(tp);tp=setTimeout(()=>{pst.textContent=ok?'Guardado en este navegador':'Este navegador no permite guardar: copia tu plan antes de cerrar.'},400)})});
+
+/* paso 2: tarjetas y actividad */
+document.querySelectorAll('.flip button').forEach(bt=>{const front=bt.innerHTML;let on=false;bt.addEventListener('click',()=>{on=!on;bt.innerHTML=on?'<b>'+esc(bt.dataset.a)+'</b><span>'+esc(bt.dataset.b)+'</span><span class="hint">Toca para regresar</span>':front})});
+const MOV=['Empieza con el modelo y el esfuerzo predeterminados','Considera menos esfuerzo si el predeterminado es más de lo que necesita','Considera más esfuerzo y da criterios de comparación','Considera cambiar de modelo y di qué capacidad necesitas','Mejora la instrucción y el contexto antes de mover el control de razonamiento'];
+const QZ=[['Convertir unas notas ya aprobadas en una agenda breve',0],['Dar el mismo formato a muchas líneas de avance que ya están claras',1],['Comparar dos explicaciones de por qué bajaron las inscripciones de un curso',2],['La tarea requiere una capacidad que el modelo actual no tiene',3],['La respuesta omitió una restricción importante',4]];
+const qz=document.getElementById('quiz'),qst=document.getElementById('q-st');
+function qrender(){qz.innerHTML=QZ.map(([s],i)=>'<div class="q" id="q'+i+'"><label for="qs'+i+'">'+esc(s)+'</label><select id="qs'+i+'"><option value="">Elige el mejor primer paso</option>'+MOV.map((m,k)=>'<option value="'+k+'">'+esc(m)+'</option>').join('')+'</select></div>').join('');qst.textContent=''}
+qrender();
+document.getElementById('q-check').addEventListener('click',()=>{let n=0;QZ.forEach(([,a],i)=>{const v=document.getElementById('qs'+i).value,row=document.getElementById('q'+i);row.classList.remove('ok','no');if(v==='')return;const ok=+v===a;if(ok)n++;row.classList.add(ok?'ok':'no')});qst.textContent=n+' de '+QZ.length+' correctas'+(n===QZ.length?'. ¡Muy bien!':'. Revisa las marcadas en naranja.')});
+document.getElementById('q-reset').addEventListener('click',qrender);
 
 /* PDF de la libreta (solo donde el navegador permite descargas) */
 const pb=document.getElementById('pdf');
