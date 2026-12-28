@@ -269,6 +269,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <p class="note">Para cada situación, elige la mejor primera decisión.</p>
   <div class="quiz" id="quiz"></div>
   <div class="row"><button class="btn" id="q-check" type="button">Revisar mis respuestas</button><button class="btn ghost" id="q-reset" type="button">Empezar de nuevo</button><span class="saved" id="q-st" role="status"></span></div>
+  <h3 style="margin-top:26px">Mantente al mando</h3>
+  <p>Más razonamiento puede dar un trabajo más ordenado, pero ChatGPT sigue necesitando tu dirección. Usa este ciclo:</p>
+  <div class="steps5" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div><b>1 · Define el objetivo</b>Qué quieres lograr y qué debe cumplir un buen resultado.</div>
+   <div><b>2 · Da contexto</b>Público, antecedentes, fuentes aprobadas, restricciones y decisiones ya tomadas.</div>
+   <div><b>3 · Pon límites</b>Qué debe evitar: datos sensibles, afirmaciones sin sustento, temas de políticas o acciones que requieren aprobación.</div>
+   <div><b>4 · Elige lo más sencillo que sirva</b>Modelo y esfuerzo predeterminados; ajusta solo si la tarea te da una razón.</div>
+   <div><b>5 · Revisa el trabajo</b>Datos, fuentes, supuestos, lógica, tono y si le sirve a quien lo recibe.</div>
+   <div><b>6 · Ajusta</b>Mejora el encargo o cambia un solo control según lo que observaste. Y vuelve a empezar.</div>
+  </div>
+  <p class="note" style="margin-top:10px">Unas instrucciones claras suelen mejorar más el trabajo que mover el control de razonamiento.</p>
+  <h3 style="margin-top:22px">Aplícalo a tu flujo</h3>
+  <p>Sigue en la <b>misma conversación</b> de ChatGPT donde definiste tu objetivo y pega esto:</p>
+  <pre class="prompt" id="r-prompt">Revisa el flujo de trabajo que estamos planeando. Identifica una sola parte o fase que pueda necesitar más razonamiento porque implica planear, comparar opciones, cuidar varias restricciones o sopesar ventajas y desventajas. Dime:
+1. Qué fase es y por qué.
+2. Qué tendría que darte antes (contexto, fuentes o criterios) para que el resultado sea bueno sin subir el esfuerzo.
+3. Si aun así conviene más esfuerzo de razonamiento, y por qué.
+4. Qué tendría que verificar yo en esa fase antes de usar el resultado.
+No cambies todavía el resto del flujo.</pre>
+  <div class="row"><button class="btn" id="r-copy" type="button">Copiar instrucción</button><span class="saved" id="r-st" role="status"></span></div>
+  <p class="note">Revisa la recomendación y agrégala a tu plan solo si estás de acuerdo en que esa fase lo necesita. Antes de anotarla: ¿el cambio resuelve una necesidad concreta?, ¿qué voy a tener que verificar yo?</p>
   <p class="note">En tu plan: anota en «Pasos» cuáles son rápidos y cuáles necesitan más razonamiento.</p>
  </div></div>
  <div class="band"><div class="wrap two">
@@ -428,6 +449,7 @@ function qrender(){qz.innerHTML=QZ.map(([s],i)=>'<div class="q" id="q'+i+'"><lab
 qrender();
 document.getElementById('q-check').addEventListener('click',()=>{let n=0;QZ.forEach(([,a],i)=>{const v=document.getElementById('qs'+i).value,row=document.getElementById('q'+i);row.classList.remove('ok','no');if(v==='')return;const ok=+v===a;if(ok)n++;row.classList.add(ok?'ok':'no')});qst.textContent=n+' de '+QZ.length+' correctas'+(n===QZ.length?'. ¡Muy bien!':'. Revisa las marcadas en naranja.')});
 document.getElementById('q-reset').addEventListener('click',qrender);
+document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* PDF de la libreta (solo donde el navegador permite descargas) */
 const pb=document.getElementById('pdf');
