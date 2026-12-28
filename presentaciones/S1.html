@@ -437,7 +437,7 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Tarjetas semáforo" data-theme="light">
  <div><p class="kicker">Actividad en parejas · 8 + 12 minutos</p><h2>¿Se puede, <span class="am">con cuidado</span> o <span class="co">nunca</span>?</h2>
  <p class="pq"><b>Para qué:</b> decidir en segundos qué información sí puedes darle.</p>
- <p class="muted">En parejas, cada una en su tarjetero: <b class="cy" style="font-family:var(--m)">0wenn0.github.io/ZoeIT/tarjetero.html</b> · clasifiquen, anoten por qué y peguen el resultado en el chat. <b>🟢 se puede · 🟡 solo con cuidado (anonimizada, resumida o autorizada) · 🔴 nunca en estas cuentas</b></p>
+ <p class="muted">En parejas, cada una en su tarjetero: <a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/tarjetero.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/tarjetero.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/tarjetero.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button> · clasifiquen, anoten por qué y peguen el resultado en el chat. <b>🟢 se puede · 🟡 solo con cuidado (anonimizada, resumida o autorizada) · 🔴 nunca en estas cuentas</b></p>
  <div class="board" id="board"></div>
  <div class="row"><button id="show-key">Mostrar clave sugerida</button><button id="reset-board">Reiniciar</button>
  <div class="timer inline" data-seconds="480"><p role="timer">8:00</p><button type="button">Iniciar</button></div></div></div>
@@ -457,7 +457,7 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Semáforo de decisiones" data-theme="light">
  <div><p class="kicker">Actividad por equipos · 10 + 10 minutos</p><h2>¿Qué hace la IA y <span class="cy">qué decides tú</span>?</h2>
  <p class="pq"><b>Para qué:</b> distinguir qué puede apoyar la IA y qué decides tú.</p>
- <p class="muted">Cada equipo abre <b>el caso de su área</b> en <b class="cy" style="font-family:var(--m)">0wenn0.github.io/ZoeIT/casos.html</b>: el prompt y la respuesta completa de la IA, por partes. Marquen cada parte y peguen el resultado en el chat.</p>
+ <p class="muted">Cada equipo abre <b>el caso de su área</b> en <a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/casos.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/casos.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/casos.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button>: el prompt y la respuesta completa de la IA, por partes. Marquen cada parte y peguen el resultado en el chat.</p>
  <div class="cards3">
   <article class="panel"><span class="tag">Comercial</span><p>La IA ordena 50 prospectos por probabilidad de compra y sugiere dejar de dar seguimiento a un cliente "poco rentable".</p></article>
   <article class="panel"><span class="tag">Mercadotecnia y Logística</span><p>La IA redacta una publicación que dice "95% de satisfacción en nuestros cursos". Nadie sabe de dónde salió la cifra.</p></article>
@@ -8173,4 +8173,5 @@ document.querySelectorAll('[data-att]').forEach(b=>b.addEventListener('click',e=
 draw(0);
 const card=svg.closest('.rv');if(card)new MutationObserver(()=>{if(card.classList.contains('on'))draw(0)}).observe(card,{attributes:true,attributeFilter:['class']});
 })();</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.cplink');if(!b)return;e.stopPropagation();navigator.clipboard.writeText(b.dataset.url).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar enlace',2000)})},true);</script>
 </body></html>
