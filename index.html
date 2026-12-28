@@ -282,12 +282,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <p class="note" style="margin-top:10px">Unas instrucciones claras suelen mejorar más el trabajo que mover el control de razonamiento.</p>
   <h3 style="margin-top:22px">Aplícalo a tu flujo</h3>
   <p>Sigue en la <b>misma conversación</b> de ChatGPT donde definiste tu objetivo y pega esto:</p>
-  <pre class="prompt" id="r-prompt">Revisa el flujo de trabajo que estamos planeando. Identifica una sola parte o fase que pueda necesitar más razonamiento porque implica planear, comparar opciones, cuidar varias restricciones o sopesar ventajas y desventajas. Dime:
-1. Qué fase es y por qué.
-2. Qué tendría que darte antes (contexto, fuentes o criterios) para que el resultado sea bueno sin subir el esfuerzo.
-3. Si aun así conviene más esfuerzo de razonamiento, y por qué.
-4. Qué tendría que verificar yo en esa fase antes de usar el resultado.
-No cambies todavía el resto del flujo.</pre>
+  <pre class="prompt" id="r-prompt">Con el objetivo de flujo que acabamos de definir, identifica una fase que pueda beneficiarse de más razonamiento.
+
+Responde solo con:
+- Fase: la parte del flujo
+- Configuración inicial: el modelo recomendado y el esfuerzo predeterminado, o un solo cambio justificado
+- Revisión humana: lo más importante que yo debo verificar
+
+Recomienda un cambio solo si resuelve una necesidad clara. Todavía no diseñes el flujo completo.</pre>
   <div class="row"><button class="btn" id="r-copy" type="button">Copiar instrucción</button><span class="saved" id="r-st" role="status"></span></div>
   <p class="note">Revisa la recomendación y agrégala a tu plan solo si estás de acuerdo en que esa fase lo necesita. Antes de anotarla: ¿el cambio resuelve una necesidad concreta?, ¿qué voy a tener que verificar yo?</p>
   <p class="note">En tu plan: anota en «Pasos» cuáles son rápidos y cuáles necesitan más razonamiento.</p>
