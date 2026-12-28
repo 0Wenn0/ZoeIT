@@ -11,6 +11,6 @@ window.zoeitPDF=(title,sub,items,file)=>{const {jsPDF}=window.jspdf,doc=new jsPD
  add(sub+' · '+new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),10,'normal',[74,94,112]);y+=6;
  items.forEach(it=>{nl(18);add(it.h,11.5,'bold',[2,82,138]);y+=1.5;
   (it.tags||[]).forEach(tg=>{nl(6);doc.setFillColor(...(DOT[tg.c]||DOT.no));doc.circle(M+2,y-1.3,1.8,'F');add(tg.t,10.5,'bold',[15,34,51],M+6);y+=.5});
-  if(it.why)add('Por qué: '+it.why,10.5,'normal',[15,34,51]);y+=5});
+  if(it.body)add(it.body,11,'normal',[15,34,51]);if(it.why)add('Por qué: '+it.why,10.5,'normal',[15,34,51]);y+=5});
  y+=2;add('La IA aporta velocidad; ustedes aportan la experiencia y el criterio.',11,'italic',[179,95,0]);foot();doc.save(file)};
 })();
