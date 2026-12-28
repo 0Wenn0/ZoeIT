@@ -492,6 +492,25 @@ No actualices el plan hasta que yo revise el resultado y apruebe el cambio.</pre
   <p>La revisión depende del apoyo que usaste en el flujo:</p>
   <div class="mm m5" style="margin-top:10px"><div class="card"><h3>Archivos y datos</h3><p>Confirma que se usó el material correcto, que estaba permitido usarlo y que el resultado lo refleja con exactitud.</p></div><div class="card"><h3>Búsqueda e investigación</h3><p>Revisa la calidad y la actualidad de las fuentes, las citas, los huecos y la evidencia que se contradice.</p></div><div class="card"><h3>Más razonamiento</h3><p>Revisa los supuestos y la lógica. Más esfuerzo u otro modelo pueden producir trabajo basado en información incompleta o incorrecta. Verifica tú lo importante.</p></div><div class="card"><h3>Imágenes o voz</h3><p>Revisa cómo se interpretó la entrada y si era apropiado compartirla.</p></div><div class="card"><h3>Aplicaciones conectadas</h3><p>Confirma el acceso, los permisos, el contexto que trajo, las acciones que propone y dónde una persona debe aprobar antes de que algo cambie.</p></div></div>
   <p class="note" style="margin-top:10px">En ZoeIT, la guía rápida de uso responsable y los acuerdos del equipo siguen siendo la referencia: datos ficticios en práctica, cuenta de trabajo para el trabajo y decisiones finales de una persona.</p>
+  <div class="two" style="margin-top:20px">
+   <div><h3>Tú sigues en el circuito</h3><p>ChatGPT tiene un papel de apoyo: puede ordenar evidencia, redactar opciones, sacar preguntas a la luz y ayudarte a aplicar criterios. Tú sigues a cargo de elegir las piezas, poner los límites, revisar el resultado, aprobar las acciones y decidir qué sigue.</p></div>
+   <div class="card soft"><h3>Actividad · Revisa tu plan</h3><p>En la misma conversación, revisa tu plan con tres preguntas: tarea, información y revisión.</p></div>
+  </div>
+  <pre class="prompt" id="v-prompt">Revisa el plan de flujo de trabajo que acabamos de armar con estas tres preguntas:
+
+1. Tarea: ¿ChatGPT es adecuado para este flujo y para el papel que tiene en cada paso?
+2. Información: ¿el plan usa solo la información que necesita, con límites claros de fuentes, privacidad y permisos?
+3. Revisión: ¿qué debe verificar, decidir o aprobar una persona antes de usar el resultado?
+
+Responde solo con:
+- Lo que ya es adecuado
+- El riesgo o hueco más importante
+- Un cambio concreto que recomiendas hacer al plan
+- Lo que todavía debo confirmar yo
+
+No inventes políticas, accesos, permisos ni aprobaciones de la organización. Todavía no reescribas el plan completo.</pre>
+  <div class="row"><button class="btn" id="v-copy" type="button">Copiar instrucción</button><span class="saved" id="v-st" role="status"></span></div>
+  <p class="note">Si el cambio te convence, pásalo a «Mi plan». Lo que quede por confirmar (permisos, aprobaciones, qué información se puede usar) se pregunta a la dirección, no a la IA.</p>
  </div></div>
  <div class="band"><div class="wrap two">
   <div class="card">
@@ -654,6 +673,7 @@ document.getElementById('c-copy').addEventListener('click',async()=>{const s=doc
 document.getElementById('b-copy').addEventListener('click',async()=>{const s=document.getElementById('b-st');try{await navigator.clipboard.writeText(document.getElementById('b-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('t-copy').addEventListener('click',async()=>{const s=document.getElementById('t-st');try{await navigator.clipboard.writeText(document.getElementById('t-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('s-copy').addEventListener('click',async()=>{const s=document.getElementById('s-st');try{await navigator.clipboard.writeText(document.getElementById('s-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
+document.getElementById('v-copy').addEventListener('click',async()=>{const s=document.getElementById('v-st');try{await navigator.clipboard.writeText(document.getElementById('v-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 document.getElementById('r-copy').addEventListener('click',async()=>{const s=document.getElementById('r-st');try{await navigator.clipboard.writeText(document.getElementById('r-prompt').textContent);s.textContent='Copiada. Pégala en la misma conversación.'}catch(e){s.textContent='No se pudo copiar desde aquí: selecciona el texto y cópialo.'}});
 
 /* paso 3: instrucción con archivo */
