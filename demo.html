@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del problema a la acción · Sesión 3 · ZoeIT</title>
+<style>
+:root{--bg:#F6F7F9;--surf:#fff;--ink:#141821;--mute:#5A6272;--line:#DCE0E7;--cy:#0E8F7A;--navy:#002B45;--or:#F28C18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+.kicker{font:600 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 8px}
+h1{font-size:clamp(24px,3vw,34px);margin:0 0 6px;line-height:1.15}h2{font-size:20px;margin:18px 0 6px}.lede{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.pri,.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}.steps li{counter-increment:s;padding-left:34px;position:relative;margin:6px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/24px system-ui;text-align:center}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;margin:0;background:#F2F4F7;border-radius:8px;padding:12px}
+.ing{font:600 11px ui-monospace,Consolas,monospace;color:#fff;background:var(--cy);border-radius:4px;padding:1px 5px;margin-right:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+textarea{font:inherit;font-size:14px;width:100%;min-height:120px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+ul.m{margin:6px 0 0;padding-left:1.2em}.msg{color:var(--cy);font-size:14px;min-height:1.2em}
+small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
+</style><style>table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}</style></head><body><main>
+<p class="kicker">Sesión 3 · Demo en vivo</p>
+<h1>Del problema a la acción</h1>
+<p class="lede">Un cliente <b>ficticio</b> pide una cotización. Descarga los tres archivos, adjúntalos a una conversación nueva de ChatGPT y sigue los pasos. Todo es inventado: personas, empresa, fechas y cifras. No envíes nada.</p>
+<div class="box"><h2>Archivos del caso</h2><ul class="m">
+<li><a href="archivos/demo/01_Correo_cliente_simulado.txt" download>Correo del cliente (TXT)</a></li>
+<li><a href="archivos/demo/02_Temario_referencia_v01.pdf" download>Temario de referencia (PDF)</a></li>
+<li><a href="archivos/demo/03_Diagnostico_sintetico.xlsx" download>Diagnóstico por área (Excel)</a></li></ul></div>
+<div class="box"><h2>1. Conversar y verificar</h2><pre id="p0">Lee el correo y el PDF adjuntos. Distingue los requisitos confirmados de las discrepancias y de los datos que faltan. Hazme solo las preguntas que impidan avanzar.</pre><div class="row"><button data-c="p0">Copiar instrucción</button><span class="msg" id="m0"></span></div></div><div class="box"><h2>2. Decidir</h2><pre id="p1">El cliente recortó el tiempo a cuatro horas en total. Conserva la verificación de resultados y la práctica por área. Dame dos opciones, compáralas, recomiéndame una y dime qué sacrificamos al elegirla.</pre><div class="row"><button data-c="p1">Copiar instrucción</button><span class="msg" id="m1"></span></div></div><div class="box"><h2>3. Crear</h2><pre id="p2">Con la opción elegida, crea una propuesta ejecutiva editable para el cliente: contexto, objetivos, sesiones, actividades, evaluación, entregables, pendientes y exclusiones. No confirmes precio ni fechas que hayan cambiado: déjalos sujetos a confirmación.</pre><div class="row"><button data-c="p2">Copiar instrucción</button><span class="msg" id="m2"></span></div></div><div class="box"><h2>4. Revisar</h2><pre id="p3">Prepara un cuadro de pendientes con responsable sugerido, fecha y dependencia, y un correo breve que pida al cliente las confirmaciones. Muéstramelo para revisarlo; no lo envíes.</pre><div class="row"><button data-c="p3">Copiar instrucción</button><span class="msg" id="m3"></span></div></div><div class="box"><h2>5. Reutilizar el flujo</h2><pre id="p4">Convierte este proceso en una plantilla con campos de entrada, pasos, criterios de calidad, formato de salida y puntos de aprobación.</pre><div class="row"><button data-c="p4">Copiar instrucción</button><span class="msg" id="m4"></span></div></div>
+<div class="box"><h2>El método, para cualquier área</h2>
+<table><tr><th>Paso</th><th>Pregunta</th><th>Fórmula</th></tr>
+<tr><td><b>Conversar</b></td><td>¿Qué queremos resolver y con qué?</td><td>«Tenemos [situación]. Necesito [objetivo]. Estos son los insumos [archivos o datos] y las restricciones [tiempo, presupuesto, audiencia].»</td></tr>
+<tr><td><b>Verificar</b></td><td>¿Qué sabemos y qué falta?</td><td>«Contrasta [fuentes]. Distingue hechos, supuestos, discrepancias y datos faltantes. Pregúntame solo lo indispensable.»</td></tr>
+<tr><td><b>Decidir</b></td><td>¿Qué opción conviene y por qué?</td><td>«Propón [2 o 3 alternativas]. Compáralas según [criterios]. Recomienda una y explica qué sacrificamos.»</td></tr>
+<tr><td><b>Crear</b></td><td>¿Cómo lo volvemos algo utilizable?</td><td>«Con la opción elegida, genera [entregable] para [audiencia] en [formato], respetando [alcance, tono y requisitos].»</td></tr>
+<tr><td><b>Revisar</b></td><td>¿Está listo para usarse?</td><td>«Verifica el resultado contra los insumos y requisitos; señala lo pendiente y muéstramelo para aprobación antes de enviar o publicar.»</td></tr></table>
+<p><b>Regla de oro:</b> delega tareas, conserva la responsabilidad.</p></div>
+<small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Caso y datos ficticios.</small>
+</main><script>document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=b.dataset.c;navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{const m=document.getElementById('m'+id.slice(1));m.textContent='Copiada ✓';setTimeout(()=>m.textContent='',2000)})})</script>
+</body></html>
