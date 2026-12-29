@@ -262,6 +262,7 @@ body.light .foot{color:#776F64}
   <button data-part="fmt" data-why="Cómo sabrás que está bien: extensión, tono, estructura. Ojo: la fuente es el temario; el criterio es «no agregues temas que no estén en él».">Criterios de calidad</button>
   <button data-part="ver" data-why="Pide que pregunte lo que falta y que marque lo que supuso. Así verificas más fácil.">Verificación</button></div>
  <p class="lede" id="anat-why">Haz clic en un ingrediente.</p>
+ <p class="lede" style="margin-top:1vh"><b>Prompt</b> es lo que pides. <b>Contexto</b> es lo que le das para trabajar: archivos, datos, criterios y ejemplos.</p>
  <p class="muted small">Si una persona de tu equipo necesitaría esa información para hacerlo bien, la IA también.</p></div>
  <div class="panel" id="anat"><p class="anat">
   <span class="seg" data-p="obj">Redacta la descripción de un taller de Excel intermedio para nuestro catálogo en línea.</span>
@@ -292,15 +293,16 @@ body.light .foot{color:#776F64}
   <li><b>Corrige con criterio.</b> "Más corto, sin tecnicismos, y quita lo que no está en el temario."</li></ol></div></div>
 </section>
 <section class="scene" data-title="Práctica por equipos" data-theme="light">
- <div class="two"><div><p class="kicker">Práctica por equipos · 30 minutos</p><h2>Ahora con <span class="cy">su tarea real</span></h2>
- <p class="pq"><b>Para qué:</b> aplicarlo a una tarea real de su área.</p>
- <p class="lede">Mejoren <b>el resultado de hace rato</b> conversando con la IA y agreguen <b>lo que solo ustedes saben de su trabajo</b>. Elijan su altura.</p><p class="muted"><a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/practica.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/practica.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/practica.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button></p>
+ <div class="two"><div><p class="kicker">Práctica por equipos · 30 minutos</p><h2>Caso común: <span class="cy">prospección</span></h2>
+ <p class="pq"><b>Para qué:</b> resolver un problema real entre áreas, con un archivo.</p>
+ <p class="lede">Descarguen la base ficticia de <b>50 prospectos</b>, adjúntenla en ChatGPT y resuelvan <b>la parte de su área</b>. Pestaña «Prospección».</p><p class="muted"><a class="cy" style="font-family:var(--m);font-weight:700" href="https://0wenn0.github.io/ZoeIT/practica.html" target="_blank" rel="noopener">0wenn0.github.io/ZoeIT/practica.html ↗</a> <button type="button" class="cplink" data-url="https://0wenn0.github.io/ZoeIT/practica.html" style="font-size:.85em;padding:2px 10px">Copiar enlace</button></p>
  <div class="timer inline" data-seconds="1800" style="margin:3vh 0 0"><p role="timer">30:00</p><button type="button">Iniciar</button></div></div>
  <div class="panel"><ol class="steps">
-  <li><b>Altura 1:</b> mejoren el resultado una vez, conversando.</li>
-  <li><b>Altura 2:</b> además, prueben con dos situaciones distintas de la misma tarea y ajusten la instrucción para que sirva en ambas.</li>
-  <li><b>Altura 3:</b> además, pruébenla con un caso en el que la IA <b>no</b> debería responder (por ejemplo, si le piden datos personales) y agreguen esa regla.</li></ol>
-  <p class="muted">Guarden su <b>mejor versión</b>: va a la biblioteca del equipo.</p></div></div>
+  <li><b>Comercial:</b> los 10 prospectos a contactar primero, con el dato que lo justifica.</li>
+  <li><b>Mercadotecnia:</b> un mensaje para cada uno de los tres sectores con más empresas.</li>
+  <li><b>Operaciones:</b> la calidad de la base: repetidos, faltantes y datos que no deberían estar.</li>
+  <li><b>Administración:</b> compras por sector y total, en un Excel descargable.</li></ol>
+  <p class="muted">Al final juntamos las cuatro piezas. <b>La base esconde cuatro trampas.</b></p></div></div>
 </section>
 <section class="scene" data-title="Pausa" data-theme="dark" data-activity=".02">
  <div class="center"><p class="kicker">Pausa</p><h2>Cinco minutos para <span class="cy">estirarse</span></h2>
@@ -325,17 +327,26 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Confirmar la tarea" data-theme="light">
  <div><p class="kicker">Muestra y confirmación · 20 minutos</p><h2>Mañana, su instrucción se vuelve <span class="cy">un asistente</span></h2>
  <p class="pq"><b>Para qué:</b> llegar mañana con la tarea confirmada después de practicarla.</p>
- <p class="lede">Cada equipo muestra su <b>antes y después</b> en 3 minutos: el primer resultado, el mejorado y qué cambió.</p>
+ <p class="lede">Cada equipo muestra <b>su pieza de la prospección</b> en 3 minutos: qué le pidió, qué encontró y qué trampa detectó.</p>
  <p class="muted">La tarea se eligió el lunes. Hoy se <b>confirma o se ajusta</b> con lo que aprendieron: <b>frecuente, que consuma tiempo, con riesgo controlable y que se pueda practicar con datos ficticios.</b></p>
  <div class="etable" id="tasks"></div>
  <div class="row"><button class="prim" id="dl-task">Descargar tareas</button></div></div>
 </section>
 <section class="scene" data-title="Biblioteca viva" data-theme="light">
- <div><p class="kicker">Biblioteca viva · 15 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
+ <div><p class="kicker">Biblioteca viva · 10 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
  <p class="pq"><b>Para qué:</b> no reinventar la instrucción cada vez.</p>
  <p class="muted">Antes de guardarla: ¿resuelve una tarea concreta? ¿Define el formato? ¿Tiene restricciones? ¿Dice qué hacer si falta información? ¿Pide revisión humana?</p>
  <div class="etable" id="lib"></div>
  <div class="row"><button class="prim" id="dl-lib">Descargar biblioteca</button><span class="muted">Se guarda sola en este navegador</span></div></div>
+</section>
+<section class="scene" data-title="De reutilizar a automatizar" data-theme="light">
+ <div class="two"><div><p class="kicker">Lo pidieron ayer · 3 minutos</p><h2>De reutilizar <span class="cy">a automatizar</span></h2>
+ <p class="pq"><b>Para qué:</b> saber qué sigue después de una buena instrucción.</p></div>
+ <div class="panel"><ol class="steps">
+  <li><b>Hoy · Instrucción reutilizable:</b> la copias y la pegas cuando la necesitas.</li>
+  <li><b>Mañana · Proyecto compartido:</b> instrucciones y archivos guardados; el equipo solo escribe el caso.</li>
+  <li><b>Después · Tarea programada:</b> ChatGPT la corre solo a la hora que elijas, por ejemplo, el recordatorio de pagos de cada lunes.</li></ol>
+  <p class="muted small">Reutilizar no es lo mismo que ejecutarse solo, y siempre revisa una persona. Las «skills» de ChatGPT existen solo en planes de empresa (Business, Enterprise, Edu); en sus cuentas Pro, el equivalente es el proyecto.</p></div></div>
 </section>
 <section class="scene" data-title="Lo que te llevas" data-theme="light">
  <div class="two"><div><p class="kicker">Lo que te llevas hoy</p><h2>Ya sabes <span class="cy">pedir</span> y <span class="am">revisar</span></h2>
@@ -343,6 +354,16 @@ body.light .foot{color:#776F64}
  <div class="panel"><h3>Reto para mañana · elige tu altura</h3>
  <ol class="steps"><li><b>Altura 1:</b> usa la instrucción de tu equipo en una situación nueva.</li><li><b>Altura 2:</b> trae un caso difícil o raro de esa tarea.</li><li><b>Altura 3:</b> trae un caso en el que la IA <b>no</b> debería responder (por ejemplo, porque pide datos sensibles).</li></ol>
  <p class="muted">Esos casos serán las pruebas del asistente.</p></div></div>
+</section>
+<section class="scene" data-title="Con archivos de Office" data-theme="light">
+ <div class="two"><div><p class="kicker">Demo · 8 minutos</p><h2>Entra un Excel, <span class="cy">sale un Word y un Excel</span></h2>
+ <p class="pq"><b>Para qué:</b> trabajar con los archivos que ya usan.</p>
+ <div class="chat small" style="margin-top:2vh">Usa solo la hoja adjunta. Crea dos archivos descargables: 1) un Excel con los pagos ordenados por fecha, una columna de estado y el total de la semana; 2) un Word de media página con el recordatorio para la dirección. No marques nada como duplicado: si algo te parece raro, escríbelo como pregunta.</div></div>
+ <div class="panel"><ol class="steps">
+  <li><b>Adjuntar y descargar</b> funciona con cualquier cuenta: le das el archivo y te devuelve uno nuevo.</li>
+  <li><b>Dentro de Word o Excel:</b> existe el complemento ChatGPT en la barra lateral. Requiere Microsoft Office y consume del uso del plan.</li>
+  <li><b>Siempre revisas</b> sumas, nombres y fechas antes de enviarlo.</li></ol>
+  <p class="muted small">Fuente: Centro de ayuda de OpenAI, «ChatGPT for Word» y «ChatGPT for Excel and Google Sheets», diciembre de 2026.</p></div></div>
 </section>
 <section class="scene" data-title="Cierre" data-theme="dark" data-activity=".04">
  <div><p class="kicker">Cierre</p><h2>En el chat:<br><span class="cy">"Lo que más me sirvió hoy fue…"</span></h2>
