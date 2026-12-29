@@ -253,23 +253,23 @@ body.light .foot{color:#776F64}
   <p class="muted small">Todos los datos son ficticios.</p></div></div>
 </section>
 <section class="scene" data-title="Anatomía" data-theme="light">
- <div class="two"><div><p class="kicker">Lo que acaban de hacer</p><h2>Cinco ingredientes de una <span class="cy">buena instrucción</span></h2>
+ <div class="two"><div><p class="kicker">Lo que acaban de hacer</p><h2>La fórmula <span class="cy">CLAVE</span></h2>
  <p class="pq"><b>Para qué:</b> saber qué le falta a una instrucción que no funciona.</p>
  <div class="row parts">
-  <button data-part="obj" data-why="Qué quieres y para qué: sin objetivo claro, la IA rellena con lo genérico.">Objetivo</button>
-  <button data-part="ctx" data-why="Quién eres, quién lo va a leer y en qué situación. Es lo que ustedes saben por experiencia y la IA no: sin eso, sale genérico.">Contexto</button>
-  <button data-part="src" data-why="De dónde sale la información, por ejemplo el temario. Limitarla a tus fuentes reduce lo inventado.">Fuentes</button>
-  <button data-part="fmt" data-why="Cómo sabrás que está bien: extensión, tono, estructura. Ojo: la fuente es el temario; el criterio es «no agregues temas que no estén en él».">Criterios de calidad</button>
-  <button data-part="ver" data-why="Pide que pregunte lo que falta y que marque lo que supuso. Así verificas más fácil.">Verificación</button></div>
- <p class="lede" id="anat-why">Haz clic en un ingrediente.</p>
+  <button data-part="ctx" data-why="Quién eres, quién lo va a leer y en qué situación. Es lo que ustedes saben por experiencia y la IA no: sin eso, sale genérico.">C · Contexto</button>
+  <button data-part="obj" data-why="Logro: qué quieres conseguir y para qué. Sin objetivo claro, la IA rellena con lo genérico.">L · Logro</button>
+  <button data-part="src" data-why="De dónde sale la información, por ejemplo el temario. Limitarla a tus fuentes reduce lo inventado.">A · Archivos y datos</button>
+  <button data-part="ver" data-why="Pide que pregunte lo que falta y que marque lo que supuso. Así verificas más fácil.">V · Verificación</button>
+  <button data-part="fmt" data-why="Entrega: formato, extensión, tono y criterios de calidad: cómo sabrás que está bien. Ojo: la fuente es el temario; el criterio es «no agregues temas que no estén en él».">E · Entrega</button></div>
+ <p class="lede" id="anat-why">Los cinco ingredientes de una buena instrucción, en el orden en que se escriben. Haz clic en una letra.</p>
  <p class="lede" style="margin-top:1vh"><b>Prompt</b> es lo que pides. <b>Contexto</b> es lo que le das para trabajar: archivos, datos, criterios y ejemplos.</p>
  <p class="muted small">Si una persona de tu equipo necesitaría esa información para hacerlo bien, la IA también.</p></div>
  <div class="panel" id="anat"><p class="anat">
-  <span class="seg" data-p="obj">Redacta la descripción de un taller de Excel intermedio para nuestro catálogo en línea.</span>
   <span class="seg" data-p="ctx">Somos una empresa de capacitación; el público son responsables administrativos de pymes que ya usan Excel básico. El taller dura 6 horas en línea.</span>
+  <span class="seg" data-p="obj">Redacta la descripción de un taller de Excel intermedio para nuestro catálogo en línea.</span>
   <span class="seg" data-p="src">Usa solo estos temas: tablas dinámicas, BUSCARX, validación de datos y gráficos.</span>
-  <span class="seg" data-p="fmt">Máximo 120 palabras, tono claro y profesional, un título, tres beneficios en viñetas y una llamada a la acción.</span>
-  <span class="seg" data-p="ver">Antes de redactar, hazme hasta 3 preguntas si te falta información; al final, señala lo que hayas supuesto.</span></p></div></div>
+  <span class="seg" data-p="ver">Antes de redactar, hazme hasta 3 preguntas si te falta información; al final, señala lo que hayas supuesto.</span>
+  <span class="seg" data-p="fmt">Máximo 120 palabras, tono claro y profesional, un título, tres beneficios en viñetas y una llamada a la acción.</span></p></div></div>
 </section>
 <section class="scene" data-title="Qué modelo usar" data-theme="light">
  <div class="two"><div><p class="kicker">Elegir modelo · 6 minutos</p><h2>¿Qué modelo uso <span class="cy">para qué</span>?</h2>
@@ -301,6 +301,7 @@ body.light .foot{color:#776F64}
   <li><b>Altura 1:</b> mejoren el resultado una vez, conversando.</li>
   <li><b>Altura 2:</b> además, prueben con dos situaciones distintas de la misma tarea y ajusten la instrucción para que sirva en ambas.</li>
   <li><b>Altura 3:</b> además, pruébenla con un caso en el que la IA <b>no</b> debería responder (por ejemplo, si le piden datos personales) y agreguen esa regla.</li></ol>
+  <p class="muted"><b>Escríbanla con CLAVE:</b> Contexto · Logro · Archivos y datos · Verificación · Entrega. La plantilla está en la página.</p>
   <p class="muted">Guarden su <b>mejor versión</b>: va a la biblioteca del equipo. <b>Comercial</b> puede trabajar con la base ficticia de 50 prospectos (pestaña «Prospección»).</p></div></div>
 </section>
 <section class="scene" data-title="Pausa" data-theme="dark" data-activity=".02">
@@ -334,7 +335,7 @@ body.light .foot{color:#776F64}
 <section class="scene" data-title="Biblioteca viva" data-theme="light">
  <div><p class="kicker">Biblioteca viva · 10 minutos</p><h2>Nuestras instrucciones <span class="cy">reutilizables</span></h2>
  <p class="pq"><b>Para qué:</b> no reinventar la instrucción cada vez.</p>
- <p class="muted">Antes de guardarla: ¿resuelve una tarea concreta? ¿Define el formato? ¿Tiene restricciones? ¿Dice qué hacer si falta información? ¿Pide revisión humana?</p>
+ <p class="muted"><b>Guárdenla en formato CLAVE.</b> Antes de guardarla: ¿tiene las cinco letras? ¿Resuelve una sola tarea? ¿Tiene restricciones? ¿Pide revisión humana?</p>
  <div class="etable" id="lib"></div>
  <div class="row"><button class="prim" id="dl-lib">Descargar biblioteca</button><span class="muted">Se guarda sola en este navegador</span></div></div>
 </section>

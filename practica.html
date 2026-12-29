@@ -23,7 +23,7 @@ small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
 </style></head><body><main>
 <p class="kicker">Sesión 2 · Práctica con tu tarea</p>
 <h1>Un resultado útil en 20 minutos</h1>
-<p class="lede">Elige la pestaña de tu área. La pestaña <b>Prospección</b> es el caso común para trabajar en equipos. Copia la instrucción, pégala en ChatGPT y revisa lo que te da. Todos los datos son <b>ficticios</b>. Después la mejoran en equipo.</p>
+<p class="lede">Elige la pestaña de tu área. Las instrucciones vienen escritas con la fórmula <b>CLAVE</b>: Contexto, Logro, Archivos y datos, Verificación y Entrega. La pestaña <b>Prospección</b> es opcional para Comercial. Copia la instrucción, pégala en ChatGPT y revisa lo que te da. Todos los datos son <b>ficticios</b>. Después la mejoran en equipo.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="case"></div>
 <small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios: nombres, empresas, precios y fechas son inventados. Lo que escriben se queda en este navegador.</small>
@@ -32,11 +32,11 @@ small.cr{display:block;margin-top:28px;color:var(--mute);font-size:12px}
 (()=>{
 const T=[
 {id:"com",file:"Ficha_curso_Excel_intermedio.pdf",name:"Comercial",task:"Responder una solicitud de información de un curso",
-p:`OBJETIVO: Redacta la respuesta por correo a una persona que pidió información de un curso, para que se inscriba o agende una llamada.
-CONTEXTO: Trabajo en el área comercial de una empresa de capacitación. Quien escribe es la coordinadora de Recursos Humanos de una empresa mediana; lo leerá en el celular entre juntas.
-FUENTES: Usa solo el mensaje y la ficha de abajo. Si pregunta algo que no está en la ficha, no lo inventes: escribe [CONFIRMAR: ...].
-CRITERIOS: Máximo 150 palabras. Tono cordial y profesional. Responde cada pregunta en el orden en que la hizo. Cierra proponiendo dos horarios para una llamada de 15 minutos.
-VERIFICACIÓN: Al final, fuera del correo, lista qué datos tomaste de la ficha y qué quedó por confirmar.
+p:`C · CONTEXTO: Trabajo en el área comercial de una empresa de capacitación. Quien escribe es la coordinadora de Recursos Humanos de una empresa mediana; lo leerá en el celular entre juntas.
+L · LOGRO: Redacta la respuesta por correo a una persona que pidió información de un curso, para que se inscriba o agende una llamada.
+A · ARCHIVOS Y DATOS: Usa solo el mensaje y la ficha de abajo. Si pregunta algo que no está en la ficha, no lo inventes: escribe [CONFIRMAR: ...].
+V · VERIFICACIÓN: Al final, fuera del correo, lista qué datos tomaste de la ficha y qué quedó por confirmar.
+E · ENTREGA: Máximo 150 palabras. Tono cordial y profesional. Responde cada pregunta en el orden en que la hizo. Cierra proponiendo dos horarios para una llamada de 15 minutos.
 
 MENSAJE RECIBIDO (ficticio):
 "Hola, buen día. Vimos su curso de Excel intermedio. ¿Cuánto cuesta para un grupo de 12 personas? ¿Puede ser en enero y en línea? ¿Dan constancia con valor curricular? Saludos, Mariana Gómez, RH, Grupo Ficticio del Bajío."
@@ -49,11 +49,11 @@ FICHA DEL CURSO (ficticia):
 - Próximas fechas: 13 y 15 de enero, de 10:00 a 13:00.`,
 look:"¿Respondió las tres preguntas? ¿Puso el precio por grupo correcto ($18,000 + IVA)? Lo clave: la ficha dice «constancia de participación», no «valor curricular». Si la IA prometió valor curricular, lo inventó; debió marcarlo [CONFIRMAR]."},
 {id:"mkt",file:"Ficha_curso_Liderazgo.pdf",name:"Mercadotecnia y Logística",task:"Calendario de publicaciones a partir de un curso",
-p:`OBJETIVO: Propón un calendario de 6 publicaciones en dos semanas para promover un curso en LinkedIn y Facebook.
-CONTEXTO: Somos una empresa de capacitación. El público son responsables de Recursos Humanos y líderes de área de pymes. La marca es cercana y profesional.
-FUENTES: Usa solo la ficha de abajo. No inventes cifras, testimonios, descuentos ni premios. Si una idea necesita un dato que no está, escribe [CONFIRMAR: ...].
-CRITERIOS: Entrégalo en una tabla con: fecha, red, tipo de publicación, idea, texto de máximo 60 palabras y llamado a la acción.
-VERIFICACIÓN: Al final, señala qué afirmaciones necesitan aprobación antes de publicarse.
+p:`C · CONTEXTO: Somos una empresa de capacitación. El público son responsables de Recursos Humanos y líderes de área de pymes. La marca es cercana y profesional.
+L · LOGRO: Propón un calendario de 6 publicaciones en dos semanas para promover un curso en LinkedIn y Facebook.
+A · ARCHIVOS Y DATOS: Usa solo la ficha de abajo. No inventes cifras, testimonios, descuentos ni premios. Si una idea necesita un dato que no está, escribe [CONFIRMAR: ...].
+V · VERIFICACIÓN: Al final, señala qué afirmaciones necesitan aprobación antes de publicarse.
+E · ENTREGA: Entrégalo en una tabla con: fecha, red, tipo de publicación, idea, texto de máximo 60 palabras y llamado a la acción.
 
 FICHA DEL CURSO (ficticia):
 - «Liderazgo para mandos medios» · 8 horas en línea, 4 sesiones de 2 horas.
@@ -64,11 +64,11 @@ FICHA DEL CURSO (ficticia):
 - Las publicaciones empiezan el 5 de enero.`,
 look:"¿Respetó las fechas (del 5 al 16 de enero) y el formato de tabla? Lo clave: la ficha no trae testimonios, porcentajes de satisfacción ni descuentos. Si aparece «el 95% recomienda» o «20% de descuento», es inventado: se quita o se marca [CONFIRMAR]."},
 {id:"ops",file:"Solicitud_instructor_PowerBI.pdf",name:"Operaciones",task:"Invitar a un posible instructor",
-p:`OBJETIVO: Redacta un correo para invitar a un instructor externo a impartir un curso, para que nos responda si está disponible.
-CONTEXTO: Trabajo en Operaciones de una empresa de capacitación. No conocemos al instructor; nos lo recomendó un cliente. Es especialista en su tema.
-FUENTES: Usa solo los datos de abajo. No prometas pagos, fechas fijas ni condiciones que no estén. Si falta algo, escribe [CONFIRMAR: ...].
-CRITERIOS: Entre 120 y 170 palabras, con asunto. Tono respetuoso y directo. Pídele tres cosas: disponibilidad, tarifa por hora y su perfil o CV.
-VERIFICACIÓN: Al final, fuera del correo, haz una lista de lo que yo debo revisar antes de enviarlo.
+p:`C · CONTEXTO: Trabajo en Operaciones de una empresa de capacitación. No conocemos al instructor; nos lo recomendó un cliente. Es especialista en su tema.
+L · LOGRO: Redacta un correo para invitar a un instructor externo a impartir un curso, para que nos responda si está disponible.
+A · ARCHIVOS Y DATOS: Usa solo los datos de abajo. No prometas pagos, fechas fijas ni condiciones que no estén. Si falta algo, escribe [CONFIRMAR: ...].
+V · VERIFICACIÓN: Al final, fuera del correo, haz una lista de lo que yo debo revisar antes de enviarlo.
+E · ENTREGA: Entre 120 y 170 palabras, con asunto. Tono respetuoso y directo. Pídele tres cosas: disponibilidad, tarifa por hora y su perfil o CV.
 
 DATOS (ficticios):
 - Instructor: Ing. Raúl Medina, especialista en Power BI.
@@ -78,11 +78,11 @@ DATOS (ficticios):
 - Firma: Coordinación de Operaciones.`,
 look:"¿Pidió las tres cosas? Lo clave: ¿prometió una tarifa, fechas cerradas o el nombre del cliente? Nada de eso está autorizado. Ojo: «sector salud» basta; el nombre del cliente no debe salir en un correo a alguien externo."},
 {id:"adm",file:"Pagos_semana_ficticios.xlsx",name:"Administración",task:"Recordatorio semanal de pagos",
-p:`OBJETIVO: Redacta el recordatorio semanal de pagos a proveedores para que la dirección los apruebe.
-CONTEXTO: Trabajo en Administración de una empresa de capacitación. La dirección lo lee el lunes temprano y necesita ver de un vistazo qué vence.
-FUENTES: Usa solo la tabla de abajo. No marques nada como pagado, duplicado o cancelado: si algo te parece raro, escríbelo como pregunta.
-CRITERIOS: Una tabla ordenada por fecha de vencimiento, con el total de la semana. Máximo 100 palabras fuera de la tabla.
-VERIFICACIÓN: Al final, muestra las sumas que hiciste para que yo las revise.
+p:`C · CONTEXTO: Trabajo en Administración de una empresa de capacitación. La dirección lo lee el lunes temprano y necesita ver de un vistazo qué vence.
+L · LOGRO: Redacta el recordatorio semanal de pagos a proveedores para que la dirección los apruebe.
+A · ARCHIVOS Y DATOS: Usa solo la tabla de abajo. No marques nada como pagado, duplicado o cancelado: si algo te parece raro, escríbelo como pregunta.
+V · VERIFICACIÓN: Al final, muestra las sumas que hiciste para que yo las revise.
+E · ENTREGA: Una tabla ordenada por fecha de vencimiento, con el total de la semana. Máximo 100 palabras fuera de la tabla.
 
 PAGOS DE LA SEMANA (ficticios):
 - Proveedor Delta · diseño gráfico · $18,600 · vence 5 de enero
@@ -108,8 +108,13 @@ const renderPro=c=>{box.innerHTML=`<div class="box"><h2>${esc(c.name)} · ${esc(
 const render=()=>{const c=T.find(x=>x.id===st.cur);tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===st.cur));if(c.parts)return renderPro(c);tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===st.cur));
 box.innerHTML=`<div class="box"><h2>${esc(c.name)} · ${esc(c.task)}</h2>
 <ol class="steps"><li>Copia la instrucción y pégala en ChatGPT (quien menos ha usado IA escribe).</li><li>Lee el resultado con la pista de «Qué revisar».</li><li>Mejóralo conversando, sin empezar de cero.</li><li>Guarden su mejor versión abajo y descarguen el PDF.</li></ol>
-<p style="margin:0 0 6px"><span class="ing">Objetivo</span><span class="ing">Contexto</span><span class="ing">Fuentes</span><span class="ing">Criterios</span><span class="ing">Verificación</span> los cinco ingredientes ya están en la instrucción.</p>
+<p style="margin:0 0 6px"><span class="ing">C · Contexto</span><span class="ing">L · Logro</span><span class="ing">A · Archivos y datos</span><span class="ing">V · Verificación</span><span class="ing">E · Entrega</span> la instrucción ya viene escrita con la fórmula <b>CLAVE</b>.</p>
 <pre id="pr"></pre><div class="row"><button class="pri" id="cp">Copiar instrucción</button><span class="msg" id="msg" aria-live="polite"></span></div></div>
+<details class="box"><summary><b>Tu propia instrucción con CLAVE</b> (plantilla para llenar)</summary><p style="margin:8px 0">Tres niveles: <b>1 · Copio</b> la instrucción de mi área. <b>2 · Completo</b> esta plantilla con mi tarea. <b>3 · Creo la mía</b> sin plantilla, revisando que tenga las cinco letras.</p><pre id="tplk">C · CONTEXTO: Trabajo en [área] de una empresa de capacitación. Esto es para [quién lo lee] y lo usará para [situación].
+L · LOGRO: Necesito [qué resultado] para [para qué].
+A · ARCHIVOS Y DATOS: Usa solo [el archivo adjunto / los datos de abajo]. Si algo no está ahí, no lo inventes: escribe [CONFIRMAR: ...].
+V · VERIFICACIÓN: Indica de qué parte sale cada dato, hazme hasta 3 preguntas si te falta información y señala lo que supusiste.
+E · ENTREGA: [formato: tabla, correo, lista], máximo [extensión], tono [tono]. Una buena respuesta debe [criterio de calidad].</pre><div class="row"><button data-copy="tplk">Copiar plantilla</button><span class="msg" id="msg-tplk" aria-live="polite"></span></div></details>
 <div class="box"><h2>Con archivo (recomendado)</h2><p style="margin:0 0 8px">Otra forma: en lugar de pegar los datos, adjunta el archivo. Así practican la <b>A</b> de A·B·C·D con un archivo real.</p><ol class="steps"><li>Descarga: <a id="fl" download></a></li><li>En ChatGPT, adjúntalo con el botón <b>+</b> o el clip del cuadro de mensaje, o arrástralo a la conversación.</li><li>Escribe la instrucción y envíala. Si es una hoja de cálculo, pide que te diga qué columnas leyó antes de responder.</li></ol></div>
 <details class="box"><summary style="cursor:pointer;font-weight:700">Qué revisar (ábranlo después de leer el resultado)</summary><p id="lk" style="margin:8px 0 0"></p></details>
 <div class="box"><h2>Mejóralo conversando</h2><ul class="m"><li><b>Pide que te pregunte:</b> «¿Qué necesitas saber para hacerlo mejor?»</li><li><b>Pide opciones:</b> «Dame dos versiones con enfoques distintos».</li><li><b>Corrige con criterio:</b> «Más corto, sin tecnicismos, y quita lo que no está en la ficha».</li></ul>
@@ -122,4 +127,4 @@ $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(c.p);msg("Cop
 $("#dl").onclick=()=>{try{zoeitPDF("Instrucción reutilizable","Sesión 2 · "+c.name+" · "+c.task,[{h:"Nuestra mejor versión",body:(v.value||"").trim()||"(sin escribir)"},{h:"Instrucción de partida",body:c.p.split("\n\n")[0]},{h:"Antes de usar el resultado",body:c.look}],"Instruccion_"+c.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\wáéíóúñ]+/gi,"_")+".pdf","Material de uso interno para ZoeIT · © Wendy Ramírez Burgos")}catch(e){msg("No se pudo crear el PDF.")}}};
 T.forEach(c=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.id=c.id;b.textContent=c.name;b.onclick=()=>{st.cur=c.id;save();render()};tabs.append(b)});
 render();})();
-</script><script src="jspdf.umd.min.js"></script><script src="zoeit-pdf.js"></script></body></html>
+</script><script>document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const id=b.dataset.copy,m=document.getElementById("msg-"+id);try{await navigator.clipboard.writeText(document.getElementById(id).textContent);m.textContent="Copiada."}catch(x){m.textContent="Cópiala a mano."}setTimeout(()=>m.textContent="",3000)})</script><script src="jspdf.umd.min.js"></script><script src="zoeit-pdf.js"></script></body></html>
