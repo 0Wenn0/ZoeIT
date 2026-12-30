@@ -383,7 +383,14 @@ body.light .foot{color:#776F64}
  </div>
  <p class="muted">Datos del grupo, sin resultados individuales. Mide el aprendizaje de estas sesiones, no la adopción posterior.</p>
  <p class="muted"><b>Cómo se hizo en vivo:</b> el formulario llena una hoja que calcula sola; ChatGPT interpreta solo la tabla resumida; ustedes comprueban cada número.</p>
- <p class="muted"><b>Acuerdos de uso responsable</b> · los actualizamos juntos al final: <a href="https://0wenn0.github.io/ZoeIT/presentaciones/S1.html#25" target="_blank" rel="noopener">abrir ↗</a><button class="cplink" data-url="https://0wenn0.github.io/ZoeIT/presentaciones/S1.html#25">Copiar enlace</button></p></div>
+ <p class="muted"><b>Acuerdos de uso responsable</b> · los actualizamos juntos al final: <a href="https://0wenn0.github.io/ZoeIT/presentaciones/S1.html#25" target="_blank" rel="noopener">abrir ↗</a><button class="cplink" data-url="https://0wenn0.github.io/ZoeIT/presentaciones/S1.html#25">Copiar enlace</button> <button type="button" id="zr-open" style="margin-left:.6em;font-size:.75em;opacity:.55;background:none;border:1px solid currentColor;border-radius:999px;padding:.2em .8em;color:inherit;cursor:pointer">Pegar resultados</button></p>
+ <p class="muted" id="zr-meta" style="font-size:.8em;margin:.4vh 0 0" hidden></p>
+ <div id="zr-box" hidden style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;width:min(640px,90vw);background:#fff;color:#111;border:1px solid #ccc;border-radius:12px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+  <p style="margin:0 0 8px;font-weight:600">Pega el bloque RESULTADOS ZOEIT</p>
+  <textarea id="zr-txt" rows="11" style="width:100%;box-sizing:border-box;font:13px/1.4 monospace;color:#111;background:#fafafa;border:1px solid #bbb;border-radius:8px;padding:8px"></textarea>
+  <p id="zr-msg" style="margin:8px 0;font-size:13px;color:#a33" hidden></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="zr-cancel" style="font:14px sans-serif;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#f2f2f2;color:#111;cursor:pointer">Cancelar</button><button type="button" id="zr-ok" style="font:14px sans-serif;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#f2f2f2;color:#111;cursor:pointer">Aplicar</button></div>
+ </div></div>
 </section>
 
 <section class="scene" data-title="Lo que se llevan" data-theme="light">
@@ -4834,4 +4841,35 @@ three/build/three.module.js:
 const step=()=>{const s=cur();if(!s)return false;const left=[...s.querySelectorAll('.rv:not(.on)')];if(!left.length)return false;const n=Math.min(...left.map(e=>+e.dataset.rv||1));left.filter(e=>(+e.dataset.rv||1)===n).forEach(e=>e.classList.add('on'));return true};
 window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable&&step()){e.preventDefault();e.stopImmediatePropagation()}},true);
 const nx=document.querySelector('#next');if(nx)nx.addEventListener('click',e=>{if(step()){e.preventDefault();e.stopImmediatePropagation()}},true);
-})();</script><script>document.addEventListener('click',e=>{const b=e.target.closest('.cplink');if(!b)return;e.stopPropagation();navigator.clipboard.writeText(b.dataset.url).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar enlace',2000)})},true);</script></body></html>
+})();</script><script>document.addEventListener('click',e=>{const b=e.target.closest('.cplink');if(!b)return;e.stopPropagation();navigator.clipboard.writeText(b.dataset.url).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar enlace',2000)})},true);</script><script>
+(function(){
+var box=document.getElementById('zr-box');if(!box)return;document.body.appendChild(box);
+var txt=document.getElementById('zr-txt'),msg=document.getElementById('zr-msg'),meta=document.getElementById('zr-meta');
+var MAP=[['se que verificar','q10'],['me siento capaz','q9'],['personas','_n'],['proteger','c11'],['verificar','c12'],['supervis','c13'],['instruccion','c14']];
+function norm(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function val(x){x=x.trim().replace(/%/g,'').replace(/\s+/g,'').replace(',','.');if(/^n\/?d$/i.test(x)||x==='')return '';var n=parseFloat(x);return isNaN(n)?null:String(n);}
+['keydown','keyup','keypress'].forEach(function(t){box.addEventListener(t,function(e){e.stopPropagation();});});
+document.getElementById('zr-open').addEventListener('click',function(e){e.stopPropagation();msg.hidden=true;box.hidden=false;txt.focus();});
+document.getElementById('zr-cancel').addEventListener('click',function(e){e.stopPropagation();box.hidden=true;});
+document.getElementById('zr-ok').addEventListener('click',function(e){
+ e.stopPropagation();var bad=[],upd={},n=null,lec=null;
+ txt.value.split(/\r?\n/).forEach(function(raw){
+  var l=raw.trim();if(!l||/^`{3}/.test(l)||/^resultados zoeit/i.test(norm(l)))return;
+  var nl=norm(l);
+  if(/^lectura\s*:/.test(nl)){lec=l.replace(/^[^:]*:/,'').trim();return;}
+  var m=l.split('|');var key=null,k0=norm(m[0]);
+  for(var i=0;i<MAP.length;i++){if(k0.indexOf(MAP[i][0])>-1){key=MAP[i][1];break;}}
+  var a=null,b=null;m.slice(1).forEach(function(p){var q=norm(p);if(/^entrada/.test(q))a=val(p.replace(/^[^:]*:/,''));else if(/^salida/.test(q))b=val(p.replace(/^[^:]*:/,''));});
+  if(!key||a===null||b===null){bad.push(raw.trim());return;}
+  if(key==='_n')n=[a,b];else upd[key]=[a,b];
+ });
+ Object.keys(upd).forEach(function(k){var r=document.querySelector('.res[data-k="'+k+'"]');if(!r)return;
+  var p=r.querySelector('.pre'),o=r.querySelector('.post');p.value=upd[k][0];o.value=upd[k][1];p.dispatchEvent(new Event('input',{bubbles:true}));});
+ var parts=[];if(n)parts.push('Personas: entrada '+(n[0]||'ND')+' · salida '+(n[1]||'ND'));if(lec)parts.push('Lectura: '+lec);
+ if(parts.length){meta.textContent=parts.join('  ·  ');meta.hidden=false;}
+ if(bad.length){msg.textContent='No reconocí '+bad.length+' línea(s): '+bad.join(' / ')+'. Lo demás se aplicó; lo que ya había no se borró.';msg.hidden=false;}
+ else box.hidden=true;
+});
+})();
+</script>
+</body></html>
