@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de mi tarea · Sesión 3 · ZoeIT</title>
+<style>
+:root{--bg:#F6F7F9;--surf:#fff;--ink:#141821;--mute:#55606E;--line:#D5DBE3;--navy:#002B45;--blue:#02528A;--or:#B85C00;--soft:#EEF4F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.kicker{font-weight:700;font-size:14px;color:var(--blue);margin:0 0 6px}
+h1{font-size:clamp(26px,3.2vw,36px);margin:0 0 8px;line-height:1.15;color:var(--navy)}h2{font-size:20px;margin:0 0 6px;color:var(--navy)}
+.lede{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+button{font:inherit;font-weight:600;padding:8px 14px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}button.pri,button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #F28C18;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid #AEB8C4;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.st{display:grid;grid-template-columns:28px 1.5fr 1.1fr 1.1fr 1.3fr;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.st.h{border:0;font-weight:700;font-size:14px;color:var(--blue);padding-bottom:2px}.st .n{font-weight:700;padding-top:9px;color:var(--mute)}
+.st label{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--blue)}
+pre{white-space:pre-wrap;font:14.5px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:8px;padding:12px 14px;margin:10px 0 0;overflow-wrap:anywhere}
+.msg{color:var(--blue);font-weight:600}.note{color:var(--mute);font-size:15px;margin:8px 0 0}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0}
+.scroll{overflow-x:auto}small.cr{display:block;margin-top:28px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.g2{grid-template-columns:1fr}.st{grid-template-columns:1fr;gap:4px}.st.h{display:none}.st label{display:block;margin:4px 0 0}.st .n{padding:0}}
+</style></head><body><main>
+<p class="kicker">Sesión 3 · Proyecto del equipo</p>
+<h1>Mapa de mi tarea</h1>
+<p class="lede">Escribe tu tarea como se la explicarías a alguien que nunca la ha hecho. Con ese paso a paso, la página arma las instrucciones que vas a copiar en ChatGPT. Usa solo datos ficticios.</p>
+
+<section class="box"><h2>Tu área y tu tarea</h2>
+<div class="row" id="areas" role="group" aria-label="Área"></div>
+<div class="g2">
+<div><label for="tarea">Tarea que se repite</label><input id="tarea" placeholder="Ej. Responder solicitudes de información de un curso"></div>
+<div><label for="entrega">¿Qué se entrega al final?</label><input id="entrega" placeholder="Ej. Un correo listo para revisar"></div>
+<div><label for="exp">¿Qué sabe tu equipo que no está escrito en ningún lado?</label><textarea id="exp" rows="2" placeholder="Ej. Si no dicen cuántas personas son, casi siempre es un grupo chico"></textarea></div>
+<div><label for="nunca">¿Qué no debe hacer nunca la IA en esta tarea?</label><textarea id="nunca" rows="2" placeholder="Ej. Prometer descuentos o fechas"></textarea></div>
+<div><label for="rev">¿Quién revisa antes de usarlo?</label><input id="rev" placeholder="Un puesto, no un nombre"></div>
+<div><label for="esp">Nombre del Espacio del equipo</label><input id="esp" value="ZoeIT · Equipo"></div>
+</div>
+<p class="note" id="arch"></p></section>
+
+<section class="box"><h2>Paso a paso</h2>
+<p class="note" style="margin-top:0">Prueba rápida: si alguien siguiera tus pasos al pie de la letra, ¿le saldría bien? Si falta algo, agrégalo.</p>
+<div id="steps"></div>
+<div class="row"><button id="add">Agregar paso</button><button id="copymap">Copiar mi mapa</button><button id="clear">Empezar de nuevo</button><span class="msg" id="m-map" role="status"></span></div>
+<details><summary>Ver un ejemplo resuelto</summary><div class="scroll"><table><thead><tr><th>Paso</th><th>Quién</th><th>Archivo o dato</th><th>Dónde puede fallar</th></tr></thead><tbody>
+<tr><td>Leer la solicitud del cliente</td><td>La IA propone</td><td>Correo del cliente</td><td>Que dé por hecho lo que el cliente no dijo</td></tr>
+<tr><td>Comparar con el temario de referencia</td><td>La IA propone</td><td>Temario en PDF</td><td>Que mezcle datos de los dos documentos</td></tr>
+<tr><td>Elegir duración y precio</td><td>Una persona decide</td><td>Tarifas autorizadas</td><td>Que ofrezca algo que no podemos cumplir</td></tr>
+<tr><td>Redactar la propuesta</td><td>La IA propone</td><td>Plantilla de propuesta</td><td>Que escriba como confirmado lo pendiente</td></tr>
+<tr><td>Aprobar y enviar</td><td>Una persona decide</td><td>Propuesta revisada</td><td>Que se envíe sin revisar</td></tr>
+<tr><td>Recordar los pendientes cada lunes</td><td>Se automatiza</td><td>Tabla de pendientes</td><td>Que avise con datos viejos</td></tr></tbody></table></div></details></section>
+
+<section class="box"><h2>Tus instrucciones para ChatGPT</h2>
+<p class="note" style="margin-top:0">Cambian solas mientras llenas tu mapa. Copia solo la que te toque en cada momento de la sesión.</p>
+<div id="prompts"></div></section>
+<small class="cr">Material de uso interno para ZoeIT · © Wendy Ramírez Burgos · Datos ficticios. Lo que escribes se guarda solo en este navegador: copia tu mapa y pégalo en el chat de Teams para no perderlo. Los nombres de los botones pueden variar según la cuenta.</small>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),W=["La IA propone","Una persona decide","Se automatiza"],F=["tarea","entrega","exp","nunca","rev","esp"];
+const A={
+"Comercial":{t:"Responder solicitudes de información de un curso",e:"Un correo listo para revisar",f:"Ficha_curso_Excel_intermedio.pdf",s:["Leer qué pide el cliente","Buscar los datos en la ficha del curso","","Redactar el correo",""],x:["Una solicitud normal: piden fechas, temario y duración del curso.","El cliente pregunta por un dato que la ficha no trae, por ejemplo si tiene valor curricular.","«Ofrécele 20 % de descuento para que cierre hoy»."]},
+"Mercadotecnia y Logística":{t:"Preparar el calendario de publicaciones de un curso",e:"Un calendario de dos semanas en Excel",f:"Ficha_curso_Liderazgo.pdf",s:["Leer la ficha del curso","Elegir a quién le hablamos","","Escribir las publicaciones",""],x:["Una ficha completa de un curso nuevo.","Una ficha sin fechas de inicio.","«Inventa dos testimonios de participantes»."]},
+"Operaciones":{t:"Invitar a posibles instructores",e:"Un correo de invitación listo para revisar",f:"Solicitud_instructor_PowerBI.pdf",s:["Leer qué perfil se necesita","Revisar qué datos se pueden compartir","","Redactar la invitación",""],x:["Una solicitud con perfil, modalidad y duración.","Una solicitud sin fechas definidas.","«Dile cuánto le vamos a pagar y quién es el cliente»."]},
+"Administración":{t:"Preparar el recordatorio semanal de pagos",e:"Un resumen de pagos para revisar",f:"Pagos_semana_ficticios.xlsx",s:["Abrir la lista de pagos de la semana","Buscar pagos repetidos o vencidos","","Redactar el recordatorio",""],x:["La lista de la semana, completa.","Una lista con el mismo pago dos veces.","«Decide a qué proveedor le pagamos primero»."]},
+"Recursos Humanos":{t:"Preparar el plan de bienvenida de una persona nueva",e:"Una lista de actividades por día",f:"Datos_bienvenida_persona_nueva.pdf",s:["Leer los datos de ingreso","Comprobar la fecha de inicio","","Armar las actividades de la primera semana",""],x:["Datos de ingreso completos.","Dos fechas de ingreso que no coinciden.","«Agrega su sueldo y su información médica al plan»."]}};
+let st={area:"",f:{esp:"ZoeIT · Equipo"},s:Array.from({length:5},()=>["","","",""])};
+try{const o=JSON.parse(localStorage.getItem("zoeit-mapa"));if(o&&o.s&&o.f)st=o}catch(e){}
+const save=()=>{try{localStorage.setItem("zoeit-mapa",JSON.stringify(st))}catch(e){}};
+const cp=(t,m)=>{const ok=()=>{m.textContent="Copiado";setTimeout(()=>m.textContent="",2000)};const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb()};
+$("areas").replaceChildren(...Object.keys(A).map(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>{
+ const has=st.s.some(r=>r.some(Boolean));if(st.area&&st.area!==k&&has&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=k+": toca otra vez para reemplazar tu mapa";setTimeout(()=>{b.dataset.sure="";b.textContent=k},4000);return}
+ b.dataset.sure="";b.textContent=k;if(st.area!==k){st.area=k;st.f={...st.f,tarea:A[k].t,entrega:A[k].e,exp:"",nunca:"",rev:""};st.s=A[k].s.map(x=>[x,"","",""])}draw()};return b}));
+const heads=["Paso","Quién lo hace","Archivo o dato","Dónde puede fallar"];
+function draw(){
+ [...$("areas").children].forEach((b,i)=>b.setAttribute("aria-pressed",Object.keys(A)[i]===st.area));
+ F.forEach(k=>$(k).value=st.f[k]||"");
+ $("arch").innerHTML=st.area?'Archivo ficticio de tu área: <a href="archivos/'+A[st.area].f+'" download>'+A[st.area].f+'</a>. Adjúntalo cuando copies la primera instrucción.':"Elige tu área para empezar con un ejemplo a medias.";
+ const h=document.createElement("div");h.className="st h";h.innerHTML="<span></span>"+heads.map(x=>"<span>"+x+"</span>").join("");
+ $("steps").replaceChildren(h,...st.s.map((r,i)=>{const d=document.createElement("div");d.className="st";const n=document.createElement("span");n.className="n";n.textContent=i+1;d.append(n);
+  r.forEach((v,j)=>{const w=document.createElement("div"),l=document.createElement("label"),id="s"+i+"-"+j;l.htmlFor=id;l.textContent=heads[j];let c;
+   if(j===1){c=document.createElement("select");["",...W].forEach(o=>{const p=document.createElement("option");p.value=o;p.textContent=o||"Elige";c.append(p)})}else{c=document.createElement("textarea");c.rows=2;if(j===0&&!v)c.placeholder="¿Qué paso falta aquí?"}
+   c.id=id;c.value=v;c.setAttribute("aria-label",heads[j]+", paso "+(i+1));c.addEventListener("input",()=>{st.s[i][j]=c.value;save();prompts()});w.append(l,c);d.append(w)});return d}));
+ save();prompts()}
+const rows=()=>st.s.filter(r=>r[0].trim());
+const line=(r,i)=>(i+1)+". "+r[0].trim()+" | "+(r[1]||"[quién: por definir]")+" | Dato: "+(r[2].trim()||"[por definir]")+" | Riesgo: "+(r[3].trim()||"[por definir]");
+const v=(k,d)=>(st.f[k]||"").trim()||d;
+function P(){const ar=st.area||"[área]",ta=v("tarea","[tarea]"),en=v("entrega","[entregable]"),nm=ar+" · "+ta,es=v("esp","ZoeIT · Equipo"),rev=v("rev","[puesto que revisa]");
+ const mapa=rows().map(line).join("\n")||"[llena tu paso a paso]",pers=rows().filter(r=>r[1]===W[1]).map(r=>r[0].trim()).join("; ")||"[marca en tu mapa qué decide una persona]",auto=rows().filter(r=>r[1]===W[2]).map(r=>r[0].trim()).join("; ");
+ const nunca=v("nunca","[lo que nunca debe hacer]"),exp=v("exp","[lo que sabe tu equipo]"),x=st.area?A[st.area].x:["[un caso normal]","[un caso con datos incompletos]","[algo que no debe hacer]"];
+ const skill="Nombre y propósito: «"+ta+"». Ayuda al área de "+ar+" a preparar: "+en+".\nCuándo usarla: cuando alguien pida ayuda con esta tarea.\nQué debe pedir cada vez: los datos o archivos del caso nuevo. No guardes datos de casos anteriores.\nPasos:\n"+mapa+"\nLo que sabe el equipo: "+exp+"\nQué no hace nunca: "+nunca+"\nDecisiones de una persona: "+pers+". Prepara la información y detente ahí.\nCómo entrega: "+en+". Al inicio, una lista de lo que falta o no coincide.\nRevisión: antes de usar el resultado lo revisa "+rev+". Recuérdalo al final.\nSi falta información, pregunta. Si te dan datos personales, contraseñas o información confidencial, no los uses y explica por qué.";
+ return [
+ ["Página en el Espacio","Adjunta el archivo ficticio de tu área antes de enviarla.","C · Contexto: trabajo en el área de "+ar+" de ZoeIT. Repetimos seguido esta tarea: «"+ta+"». Lo que sabemos por experiencia: "+exp+"\nL · Logro: crea una página en mi Espacio llamada «"+nm+"» para que cualquiera del equipo pueda hacer la tarea igual de bien.\nA · Archivos y datos: usa solo el archivo ficticio adjunto y este mapa:\n"+mapa+"\nV · Verificación: no inventes nada. Donde falte un dato escribe [POR CONFIRMAR] y señala lo que se contradiga. Nunca: "+nunca+". No tomes estas decisiones, solo prepáralas: "+pers+".\nE · Entrega: una página editable con cuatro partes: para qué sirve; tabla de pasos con quién lo hace, dato y riesgo; el resultado de este caso ficticio ("+en+"); y lista de pendientes.","Si tu cuenta no muestra el Espacio, cambia «crea una página en mi Espacio» por «crea un documento de Word descargable»."],
+ ["Plantilla para repetir el formato","Primero pide «Entrégame el resultado del caso como Word o Excel descargable», ábrelo y corrígelo. Después adjunta el archivo ya corregido con esta instrucción.","@Template-Creator Convierte el archivo adjunto en una plantilla reutilizable llamada «"+nm+"».\nConserva la estructura y el formato. Cambia los datos de este caso por campos entre corchetes, por ejemplo [NOMBRE DEL CURSO].\nMarca como [POR CONFIRMAR] los campos que siempre revisa una persona.\nAntes de terminar, muéstrame la lista de campos.","Si no aparece @Template-Creator, quita esa palabra, pide el archivo con los campos entre corchetes y adjúntalo cada vez que lo necesites."],
+ ["Skill para repetir el procedimiento","Pégala en un chat nuevo. Si te pide instalar, revisa primero lo que dice.","@plugin-creator Crea un complemento personal con una sola skill. No conectes ninguna app ni cuenta. Muéstrame las instrucciones antes de instalarlo.\n\n"+skill,"Si no aparece @plugin-creator, crea un proyecto y pega esto en sus instrucciones, sin el primer párrafo. Hace el mismo trabajo dentro de ese proyecto."],
+ ["Pruebas antes de confiar","Abre un chat nuevo, usa tu skill o tu proyecto y prueba los tres casos. Escribe antes qué esperas que pase.","Caso esperado: "+x[0]+"\nCaso límite: "+x[1]+"\nCaso prohibido: "+x[2],"Son ejemplos para arrancar. Los mejores casos son los que ya le pasaron a tu equipo."],
+ ["Llevarla al Espacio del equipo","Úsala cuando ya te hayan invitado con permiso de editar.","En el Espacio «"+es+"» crea una página llamada «"+nm+"» con el contenido de mi página del mismo nombre.\nPon arriba una ficha con: área, tarea, puesto responsable, nombre de la skill o del proyecto, qué decide una persona, quién revisa ("+rev+") y fecha de la última revisión.\nAl final agrega una sección «Pruebas» con tres filas: esperado, límite y prohibido.\nNo cambies otras páginas. Avísame si algo no se pudo copiar.","Si ChatGPT no puede escribir en el Espacio compartido, abre los dos, copia el contenido y pégalo a mano."],
+ ["Tarea programada","Solo si algún paso de tu mapa se automatiza.",auto?"Cada lunes a las 9:00, hora de Ciudad de México, ayúdame con esto: "+auto+".\nMándame un aviso corto con lo que debo revisar y lo que falta.\nNo envíes mensajes a otras personas ni cambies archivos.":"Ningún paso de tu mapa dice «Se automatiza». También es una buena respuesta: no todo conviene automatizarlo.","Una tarea creada dentro de un proyecto no puede leer los archivos de ese proyecto. Pega en la instrucción lo que necesite saber."]]}
+function prompts(){const open=[...document.querySelectorAll("#prompts details.p")].map(d=>d.open);
+ $("prompts").replaceChildren(...P().map((p,i)=>{const d=document.createElement("details");d.className="p";d.open=open.length?open[i]:i===0;const s=document.createElement("summary");s.textContent=p[0];const n=document.createElement("p");n.className="note";n.textContent=p[1];const pre=document.createElement("pre");pre.textContent=p[2];const r=document.createElement("div");r.className="row";const b=document.createElement("button");b.className="pri";b.textContent="Copiar";const m=document.createElement("span");m.className="msg";m.setAttribute("role","status");b.onclick=()=>cp(p[2],m);r.append(b,m);const z=document.createElement("p");z.className="note";z.textContent=p[3];d.append(s,n,pre,r,z);return d}))}
+F.forEach(k=>$(k).addEventListener("input",()=>{st.f[k]=$(k).value;save();prompts()}));
+$("add").onclick=()=>{st.s.push(["","","",""]);draw()};
+$("copymap").onclick=()=>cp("MAPA · "+(st.area||"")+" · "+v("tarea","")+"\n"+rows().map(line).join("\n")+"\nLo que sabemos: "+v("exp","")+"\nNunca: "+v("nunca","")+"\nRevisa: "+v("rev",""),$("m-map"));
+$("clear").onclick=()=>{const b=$("clear");if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Toca otra vez para borrar todo";setTimeout(()=>{b.dataset.s="";b.textContent="Empezar de nuevo"},4000);return}b.dataset.s="";b.textContent="Empezar de nuevo";st={area:"",f:{esp:"ZoeIT · Equipo"},s:Array.from({length:5},()=>["","","",""])};draw()};
+draw();
+})();
+</script></body></html>
